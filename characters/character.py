@@ -1,9 +1,11 @@
+import random
 from characters.inventory import Inventory
 
 class Character:
-    def __init__(self, name, items=[]):
+    def __init__(self, name, items=[], talk_lines=[]):
         self.__name = name
         self.__inventory = Inventory(self, items)
+        self.__talk_lines = talk_lines
 
     def __repr__(self):
         return f"{self.__name}\n{self.__inventory}"
@@ -16,3 +18,12 @@ class Character:
     
     def AddItem(self, item):
         self.__inventory.AddItem(item)
+
+    def Talk(self):
+        size = len(self.__talk_lines)
+        if size == 0:
+            print("They don't want to talk to you")
+        else:
+            idx = random.randrange(size)
+            print(self.__talk_lines[idx])
+

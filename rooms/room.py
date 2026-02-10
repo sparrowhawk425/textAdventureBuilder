@@ -32,9 +32,11 @@ class Room:
     
     def RemoveItem(self, item):
         if item in self.__items:
-            self.__items.remove(item)
-            return item
-        return None
+            if item.CanPickup():
+                self.__items.remove(item)
+                return item
+            raise ValueError("You can't pick that up")
+        raise ValueError(f"I don't see {item} here")
     
     def HasCharacter(self):
         return self.__character is not None
@@ -44,6 +46,14 @@ class Room:
     
     def GetNeighbors(self):
         return self.__neighbors
+    
+    def GetNeighbor(self, name):
+        print(f"Getting room {name}")
+        for room in self.__neighbors:
+            if name.lower() == room.GetName().lower():
+                print("Found it")
+                return room
+        raise ValueError(f"I don't see {name} here")
     
     # If adding a new room, add it to list of neighbors
     def AddNeighbor(self, room, is_two_way=True):
