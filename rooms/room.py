@@ -14,9 +14,12 @@ class Room:
         if self.__character is not None:
             str += f"{self.__character}\n"
         str += f"Items:\n{self.__items}\nDoors:\n"
-        for room in self.__neighbors:
-            str += f"{room.GetName()}, "
-        return str
+        for i in range(len(self.__neighbors)):
+            room = self.__neighbors[i]
+            str += f"{room.GetName()}"
+            if i < len(self.__neighbors) - 1:
+                str += ", "
+        return str + "\n"
 
     def GetName(self):
         return self.__name

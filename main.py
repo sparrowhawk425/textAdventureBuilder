@@ -1,35 +1,36 @@
 from characters.character import Character
 from items.item import Item
 from rooms.room import Room
+from levels.manor import manor_house
 
 def main():
-    white_gloves = Item("White Gloves", False)
-    spectacles = Item("Spectacles", False)
-    rolling_pin = Item("Rolling Pin", False)
-    apron = Item("Apron", False)
-    bobby_pin = Item("Bobby Pin")
-
-    butler = Character("Butler", [white_gloves, spectacles])
-    cook = Character("Cook", [rolling_pin, apron])
-    scullery_maid = Character("Scullery Maid", [bobby_pin])
-
-    entrance_hall = Room("Entrance Hall", "A grand entrance hall with marble staircases", character=butler, items=["Decorative Vase"])
-    drawing_room = Room("Drawing Room", "The drawing room", items=["Painting of a Horse"], neighbors=[entrance_hall])
-    dining_room = Room("Dining Room", "The dining room with a grand banquet table", items=["Silverware"], neighbors=[entrance_hall])
-    kitchen = Room("Kitchen", "The kitchen of the manor. Everything is polished to a bright shine.", character=cook, items=["Carving Knife", "Roast Beef"], neighbors=[dining_room])
-    pantry = Room("Pantry", "The manor's well-stocked pantry", character=scullery_maid, items=["No Tea", "Flour", "Sugar"], neighbors=[kitchen])
-
-    print(entrance_hall)
-    print(drawing_room)
-    print(dining_room)
-    print(kitchen)
-    print(pantry)
+    print("You can 'quit' at any time")
+    name = input("What is your name? > ")
+    player = Character(name)
+    print(f"You have entered the {manor_house.GetName()}")
     while True:
-        inpt = input("Are you done? [y/n]")
-        if inpt == "yes" or inpt == "y":
+        current_room = manor_house.GetCurrentRoom()
+        print(f"You are currently in the {current_room.GetName()}")
+        if current_room.GetCharacter() is not None:
+            print(f"You can see {current_room.GetCharacter().GetName()} standing here")
+        if len(current_room.GetItems()) > 0:
+            if len(current_room.GetItems()) == 1:
+                print(f"There is {', '.join(list(map(lambda i: i.GetName(), current_room.GetItems())))} in the room")
+            else:
+                print(f"There are {', '.join(list(map(lambda i: i.GetName(), current_room.GetItems())))} in the room")
+
+        print(f"You can reach the {", ".join(list(map(lambda r: r.GetName(), manor_house.GetAdjoiningRooms())))}")
+        inpt = input("What would you like to do? > ")
+        if inpt == "quit" or inpt == "q":
             print("I guess we're done here!")
             break
-        print("Let's keep going...")
+        elif inpt.startswith("go "):
+            manor_house.MoveToRoom(manor_house.GetRoom(inpt.lstrip("go ")))
+        elif inpt.startswith("move "):
+            manor_house.MoveToRoom(manor_house.GetRoom(inpt.lstrip("move ")))
+        else:
+            print("I'm afraid I didn't understand")
+        print("\n")
 
 
 if __name__ == "__main__":

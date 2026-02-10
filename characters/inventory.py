@@ -1,13 +1,23 @@
 from items.item import Item
 
 class Inventory:
-    def __init__(self, items):
+    def __init__(self, owner, items):
+        self.__owner = owner
         self.__items = items
+        for item in self.__items:
+            item.SetOwner(self.__owner)
 
     def __repr__(self):
         return f"Inventory:\n{self.__items}"
 
+    def GetOwner(self):
+        return self.__owner
+    
+    def SetOwner(self, owner):
+        self.__owner = owner
+
     def AddItem(self, item):
+        item.SetOwner(self)
         self.__items.append(item)
 
     def RemoveItem(self, item):
