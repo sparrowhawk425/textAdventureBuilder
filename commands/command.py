@@ -1,3 +1,6 @@
+from characters.character import Character
+from items.item import Item
+
 class Command:
     def __init__(self, name, target=None, action=None):
         self.__name = name
@@ -33,11 +36,27 @@ class MoveCommand(Command):
             print(e)
 
 class TakeCommand(Command):
-    def __init__(self, name, target, action):
+    def __init__(self, name, target, action, take_from, give_to):
         super().__init__(name, target, action)
+        self.__take_from = take_from
+        self.__give_to = give_to
 
     def Do(self):
-        print("You can't pick that up")
+        result = self.GetAction()(self.__take_from, self.__give_to, self.GetTarget())
+
+class InventoryCommand(Command):
+    def __init__(self, name, target):
+        super().__init__(name, target)
+
+    def Do(self):
+        print(self.GetTarget().GetInventory())
+
+class LookCommand(Command):
+    def __init__(self, name, target):
+        super().__init__(name, target)
+    
+    def Do(self):
+        print(self.GetTarget())
 
 class TalkCommand(Command):
     def __init__(self, name, target, action):
@@ -67,9 +86,23 @@ class HelpCommand(Command):
         print("'move <room>': Attempt to move to <room>")
         print("'go <room>': Attempt to move to <room>")
         print("'take <item>': Attempt to take <item>")
+        print("'inventory': look at your inventory")
+        print("'look <object>': Get a description of the object")
         print("'talk <character>': Attempt to talk to <character>")
-        print("'quit'/'q': End your journey")
+        print("'quit'/'q'/'exit': End your journey")
         print("'help': Get this message")
+
+
+def transfer_item_from_room(room, player, item):
+    '''Helper function to transfer item to player'''
+    if room.HasItem(item):
+        removed_item = room.RemoveItem(item)
+        if isinstance(removed_item, Item):
+            player.AddItem(removed_item)
+            return
+        print(removed_item)
+        return
+    print(f"I don't see {item} here")
 
 def parse_command(command, level, player):
     '''Parse the command string and create the appropriate command'''
@@ -80,23 +113,36 @@ def parse_command(command, level, player):
     room = level.GetCurrentRoom()
     match name:
         case "move" | "go":
-            try:
-                return MoveCommand(name, room.GetNeighbor(target), level.MoveToRoom)
-            except ValueError as e:
-                def wrap_error():
-                    nonlocal e
-                    print(e) # TODO: This blows up because it doesn't know the correct scope or something...
-                return BadCommand(name, target, wrap_error)
+            target_room = room.GetNeighbor(target)
+            if isinstance(target_room, str):
+                return BadCommand(name, target, lambda: print(target_room))
+            return MoveCommand(name, target_room, level.MoveToRoom)
         case "take":
-            return TakeCommand(name, target, room.RemoveItem) #TODO: How do I move the object from the room to the player?
+            target_item = room.GetItem(target)
+            if target_item is not None:
+                return TakeCommand(name, target_item, transfer_item_from_room, room, player)
+            if room.HasCharacter(target):
+                return BadCommand(name, target, lambda:print("You can't take a person!"))
+            return BadCommand(name, target, lambda: print(f"I can't find {target} in this room"))
+        case "inventory":
+            return InventoryCommand(name, player)
+        case "look":
+            # TODO: Add descriptions for objects and incorporate it
+            character = room.GetCharacter()
+            if character is not None and character.GetName().lower() == target.lower():
+                return LookCommand(name, character)
+            thing = room.GetItem(target)
+            if isinstance(thing, Item):
+                return LookCommand(name, thing)
+            return BadCommand(name, target, lambda: print("I don't know what you are trying to look at"))
         case "talk":
-            if room.HasCharacter():
+            if room.HasCharacter(target):
                 return TalkCommand(name, target, room.GetCharacter().Talk)
-            return TalkCommand(name, target, lambda: print("Who are you trying to talk to? There's no one here..."))
+            return TalkCommand(name, target, lambda: print(f"Who are you trying to talk to? I don't see {target} here..."))
         case "help":
             return HelpCommand(name)
-        case "quit" | "q":
+        case "quit" | "q" | "exit":
             return QuitCommand(name)
         case _:
-            return BadCommand(name, target)
+            return BadCommand(name, target, lambda: print("I'm afraid I don't understand\nDo you need 'help'?"))
         

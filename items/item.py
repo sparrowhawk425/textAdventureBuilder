@@ -16,5 +16,5 @@ class Item:
     def SetOwner(self, owner):
         self.__owner = owner
     
-    def CanPickUp(self):
+    def CanPickup(self):
         return self.__can_pickup

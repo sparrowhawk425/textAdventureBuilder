@@ -25,5 +25,5 @@ class Character:
             print("They don't want to talk to you")
         else:
             idx = random.randrange(size)
-            print(self.__talk_lines[idx])
+            print(f"{self.__name}: {self.__talk_lines[idx]}")
 
