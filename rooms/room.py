@@ -10,16 +10,12 @@ class Room:
         self.AddNeighbors(neighbors)
 
     def __repr__(self):
-        str = f"{self.__name}\n{self.__description}\n"
+        str = f"{self.__description}\n"
         if self.__character is not None:
             str += f"{self.__character}\n"
-        str += f"Items:\n{self.__items}\nDoors:\n"
-        for i in range(len(self.__neighbors)):
-            room = self.__neighbors[i]
-            str += f"{room.GetName()}"
-            if i < len(self.__neighbors) - 1:
-                str += ", "
-        return str + "\n"
+        str += f"Items:\n{', '.join(list(map(lambda i: i.GetName(), self.__items)))}\nConnects to:\n"
+        str += f"{', '.join(list(map(lambda r: r.GetName(), self.__neighbors)))}\n"
+        return str
 
     def GetName(self):
         return self.__name

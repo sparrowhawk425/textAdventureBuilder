@@ -7,7 +7,7 @@ from commands.command import parse_command
 def main():
     print("You can 'quit' at any time")
     name = input("What is your name? > ")
-    player = Character(name)
+    player = Character(name, "The player of this game")
     level = manor_house
     print(f"You have entered the {level.GetName()}")
     while True:

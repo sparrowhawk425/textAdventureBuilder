@@ -127,9 +127,10 @@ def parse_command(command, level, player):
         case "inventory":
             return InventoryCommand(name, player)
         case "look":
-            # TODO: Add descriptions for objects and incorporate it
+            if target is None or room.GetName().lower() == target:
+                return LookCommand(name, room)
             character = room.GetCharacter()
-            if character is not None and character.GetName().lower() == target.lower():
+            if character is not None and character.GetName().lower() == target:
                 return LookCommand(name, character)
             thing = room.GetItem(target)
             if isinstance(thing, Item):

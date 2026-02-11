@@ -4,17 +4,21 @@ class MoveError(ValueError):
         super().__init__(*args)
 
 class Building:
-    def __init__(self, name, starting_room):
+    def __init__(self, name, description, starting_room):
         self.__name = name
+        self.__description = description
         self.__starting_room = starting_room
         self.__current_room = starting_room
 
     def __repr__(self):
-        return f"Start in {self.__starting_room.GetName()} of {self.__name}\n"
+        return f"{self.__name}: {self.__description}\nStart in {self.__starting_room.GetName()}"
     
     def GetName(self):
         return self.__name
 
+    def GetDescription(self):
+        return self.__description
+    
     def GetStartingRoom(self):
         return self.__starting_room
     

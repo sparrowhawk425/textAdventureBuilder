@@ -2,13 +2,14 @@ import random
 from characters.inventory import Inventory
 
 class Character:
-    def __init__(self, name, items=[], talk_lines=[]):
+    def __init__(self, name, description, items=[], talk_lines=[]):
         self.__name = name
+        self.__description = description
         self.__inventory = Inventory(self, items)
         self.__talk_lines = talk_lines
 
     def __repr__(self):
-        return f"{self.__name}\n{self.__inventory}"
+        return f"{self.__name}: {self.__description}\n{self.__inventory}"
     
     def GetName(self):
         return self.__name

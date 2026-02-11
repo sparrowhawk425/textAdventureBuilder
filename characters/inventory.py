@@ -8,7 +8,7 @@ class Inventory:
             item.SetOwner(self.__owner)
 
     def __repr__(self):
-        return f"Inventory:\n{self.__items}"
+        return f"\tInventory:\n\t{', '.join(list(map(lambda i: i.GetName(), self.__items)))}"
 
     def GetOwner(self):
         return self.__owner
