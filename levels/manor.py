@@ -10,7 +10,8 @@ from characters.constants import player
 
 # Onwed items
 white_gloves = Item("White Gloves", "A pair of immaculate white gloves", can_pickup=False)
-spectacles = Item("Spectacles", "A dignified pair of spectacles peek out of his breast pocket", can_pickup=False)
+spectacles = Item("Spectacles", "A dignified pair of spectacles peek out of his breast pocket. The lens is clearly smudged", can_pickup=False)
+guest_bedroom_key = Item("Guest Bedroom Key", "A key to the guest bedroom", can_pickup=False)
 matchbook = Item("Matchbook", "A small book of paper matches. It's about half-empty")
 rolling_pin = Item("Rolling Pin", "A non-descript wooden rolling pin", can_pickup=False)
 apron = Item("Apron", "A clean white apron. It's clearly part of the uniform", can_pickup=False)
@@ -42,7 +43,7 @@ wine_bottle = Item("Wine Bottle", "A dusty bottle of wine from an excellent vint
 
 # Characters
 butler = Character("Butler", "An immaculately dressed butler stands at attention. His white shirt is pressed and starched and his coat and slacks are onyx black with no lint or dust to be seen",
-                   [white_gloves, spectacles], ["May I be of service?", "Are you being served?", "Do you require assistance?"])
+                   [white_gloves, spectacles, guest_bedroom_key], ["May I be of service?", "Are you being served?", "Do you require assistance?"])
 footman = Character("Footman", "A simply dressed footman. He seems anxious", [matchbook], ["Beggin' you're pardon...I'm busy at the moment"])
 cook = Character("Cook", "A middle aged woman who looks well-fed, with no-nonsense attitude. She's dressed in a simple blouse and skirt with a clean white apron over them",
                  [rolling_pin, apron], ["What are you doing in my kitchen?", "Are you looking for work?"])
@@ -61,7 +62,7 @@ parlor = Room("Parlor", "The stately parlor for entertaining guests. In addition
 great_hall = Room("Great Hall", "The large main hall of manor. Several doors branch off from the room. There's a balcony that runs around the perimeter of the first floor",
                  neighbors=[entrance_hall])
 ballroom = Room("Ballroom", "The grand ballroom of the manor. It has a large dance floor in the middle of the room, with small tables scattered around the edges for cocktails and conversation. There's a small orchestra pit to one side for the musicians",
-                items=[cocktail_glass], neighbors=[great_hall])
+                items=[cocktail_glass], neighbors=[great_hall, parlor])
 dining_room = Room("Dining Room", "The dining room with a grand banquet table in the center of the room. The table is set with plates and silverware and candelabras. The floors are hardwood and serving stations are set up at the side near the kitchen",
                    items=[silverware], neighbors=[great_hall, drawing_room])
 kitchen = Room("Kitchen", "The kitchen of the manor. Everything is polished to a bright shine. Everything is well-used, but well maintained",
@@ -82,7 +83,7 @@ guest_bedroom = Room("Guest Bedroom", "One of several guest bedrooms in the mano
 # conservatory, gallery, study, closet, walk-in closet, laundry room, cloakroom, attic, studio, observatory, solarium, master bedroom
 
 # Goals
-scullery_maid.AddGoal(Goal([("I'm looking for some canned tomatoes", build_predicate(scullery_maid.HasItem, jar_of_tomatoes.GetName()))], ("I'll let you have this extra bobby pin", give_item), (scullery_maid, player, bobby_pin)))
+butler.AddGoal(Goal(butler, [("If you insist, I could really use a cloth to clean my spectacles", build_predicate(butler.HasItem, pocket_hankerchief))], ("You may visit the guest bedroom", give_item), (butler, player, guest_bedroom_key)))
+scullery_maid.AddGoal(Goal(scullery_maid, [("I'm looking for some canned tomatoes", build_predicate(scullery_maid.HasItem, jar_of_tomatoes))], ("You can have this extra bobby pin", give_item), (scullery_maid, player, bobby_pin)))
 
-manor_house = Building("Baronial Manor", "A large manor house a couple centuries old, but well-preserved", entrance_hall,
-                       [butler, footman, cook, scullery_maid, valet, housekeeper, sommelier, player])
+manor_house = Building("Baronial Manor", "A large manor house a few centuries old, but well-preserved", entrance_hall)

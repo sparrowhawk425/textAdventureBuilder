@@ -141,7 +141,6 @@ def parse_command(command, level, player):
                 return LookCommand(name, thing)
             return BadCommand(name, target, lambda: print("I don't know what you are trying to look at"))
         case "talk":
-            # TODO: flesh out talk, add a talk loop and character quests?
             if room.HasCharacter(target):
                 return TalkCommand(name, room.GetCharacter(), converse)
             return TalkCommand(name, target, lambda: print(f"Who are you trying to talk to? I don't see {target} here..."))

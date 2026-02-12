@@ -112,7 +112,7 @@ def parse_command(command, character):
             item_name = target
             if item_name is None:
                 return BadTalkingCommand(name, action=lambda: print("What are you trying to give away?"))
-            if player.HasItem(item_name):
+            if player.HasItemByName(item_name):
                 return GiveToCharacterCommand(name, player.GetItem(item_name), character)
             else:
                 return BadTalkingCommand(name, action=lambda: print(f"You don't have any {item_name} to give away"))

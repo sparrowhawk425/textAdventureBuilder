@@ -2,12 +2,12 @@ import random
 from characters.inventory import Inventory
 
 class Character:
-    def __init__(self, name, description, items=[], talk_lines=[], goals=[]):
+    def __init__(self, name, description, items=[], talk_lines=[]):
         self.__name = name
         self.__description = description
         self.__inventory = Inventory(self, items)
         self.__talk_lines = talk_lines
-        self.__goals = goals
+        self.__goals = []
 
     def __repr__(self):
         return f"{self.__name}: {self.__description}\n{self.__inventory}"
@@ -21,7 +21,10 @@ class Character:
     def GetInventory(self):
         return self.__inventory
     
-    def HasItem(self, name):
+    def HasItem(self, item):
+        return self.__inventory.HaveItem(item)
+    
+    def HasItemByName(self, name):
         return name in map(lambda i: i.GetName().lower(), self.__inventory.GetItems())
     
     def AddItem(self, item):
@@ -42,6 +45,7 @@ class Character:
             print(f"{self.__name}: {self.__talk_lines[idx]}")
 
     def GetGoals(self):
+        print(f"Number of goals: {len(self.__goals)}")
         return self.__goals
     
     def AddGoal(self, goal):
