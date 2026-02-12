@@ -17,13 +17,21 @@ class Inventory:
         self.__owner = owner
 
     def AddItem(self, item):
-        item.SetOwner(self)
+        item.SetOwner(self.__owner)
         self.__items.append(item)
 
     def RemoveItem(self, item):
         if self.HaveItem(item):
             self.__items.remove(item)
-        return item
+            item.SetOwner(None)
+            return item
+        return None
+    
+    def GetItem(self, name):
+        for item in self.__items:
+            if item.GetName().lower() == name:
+                return item
+        return None
 
     def GetItems(self):
         return self.__items

@@ -1,4 +1,5 @@
 from characters.character import Character
+from characters.constants import player
 from items.item import Item
 from rooms.room import Room
 from levels.manor import manor_house
@@ -7,7 +8,7 @@ from commands.command import parse_command
 def main():
     print("You can 'quit' at any time")
     name = input("What is your name? > ")
-    player = Character(name, "The player of this game")
+    player.SetName(name)
     level = manor_house
     print(f"You have entered the {level.GetName()}")
     while True:

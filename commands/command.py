@@ -1,5 +1,8 @@
 from characters.character import Character
 from items.item import Item
+from rooms.room import Room
+
+from functions.conversation import converse
 
 class Command:
     def __init__(self, name, target=None, action=None):
@@ -63,7 +66,7 @@ class TalkCommand(Command):
         super().__init__(name, target, action)
 
     def Do(self):
-        self.GetAction()()
+        self.GetAction()(self.GetTarget())
 
 class QuitCommand(Command):
 
@@ -89,7 +92,7 @@ class HelpCommand(Command):
         print("'inventory': look at your inventory")
         print("'look <object>': Get a description of the object")
         print("'talk <character>': Attempt to talk to <character>")
-        print("'quit'/'q'/'exit': End your journey")
+        print("'quit'|'q'|'exit': End your journey")
         print("'help': Get this message")
 
 
@@ -113,10 +116,11 @@ def parse_command(command, level, player):
     room = level.GetCurrentRoom()
     match name:
         case "move" | "go":
+            # TODO: How do door locking mechanics work?
             target_room = room.GetNeighbor(target)
-            if isinstance(target_room, str):
-                return BadCommand(name, target, lambda: print(target_room))
-            return MoveCommand(name, target_room, level.MoveToRoom)
+            if isinstance(target_room, Room):
+                return MoveCommand(name, target_room, level.MoveToRoom)
+            return BadCommand(name, target, lambda: print(target_room))
         case "take":
             target_item = room.GetItem(target)
             if target_item is not None:
@@ -137,8 +141,9 @@ def parse_command(command, level, player):
                 return LookCommand(name, thing)
             return BadCommand(name, target, lambda: print("I don't know what you are trying to look at"))
         case "talk":
+            # TODO: flesh out talk, add a talk loop and character quests?
             if room.HasCharacter(target):
-                return TalkCommand(name, target, room.GetCharacter().Talk)
+                return TalkCommand(name, room.GetCharacter(), converse)
             return TalkCommand(name, target, lambda: print(f"Who are you trying to talk to? I don't see {target} here..."))
         case "help":
             return HelpCommand(name)
