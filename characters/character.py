@@ -45,7 +45,6 @@ class Character:
             print(f"{self.__name}: {self.__talk_lines[idx]}")
 
     def GetGoals(self):
-        print(f"Number of goals: {len(self.__goals)}")
         return self.__goals
     
     def AddGoal(self, goal):

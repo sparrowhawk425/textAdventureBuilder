@@ -1,4 +1,4 @@
-from characters.constants import player
+from characters.player import player
 from characters.character import give_item
 
 class Command:
@@ -48,7 +48,6 @@ class GiveToCharacterCommand(Command):
     
     def Do(self):
         item = self.GetTarget()
-        print(f"You give {item.GetName()} to {self.__character.GetName()}")
         give_item(player, self.__character, item)
         return True
 
@@ -65,7 +64,8 @@ class GoalsCommand(Command):
 
     def Do(self):
         for goal in self.GetTarget().GetGoals():
-            print(goal)
+            if not goal.IsComplete():
+                print(goal)
         return True
 
 class EndConversationCommand(Command):
@@ -104,7 +104,7 @@ def parse_command(command, character):
             item_name = target
             if item_name is None:
                 return BadTalkingCommand(name, action=lambda: print("What are you trying to take?"))
-            if character.HasItem(item_name):
+            if character.HasItemByName(item_name):
                 return TakeFromCharacterCommand(name, character.GetItem(item_name), character)
             else:
                 return BadTalkingCommand(name, action=lambda: print(f"{character.GetName()} doesn't have {item_name}"))

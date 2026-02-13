@@ -1,14 +1,12 @@
-
-class MoveError(ValueError):
-    def __init__(self, *args):
-        super().__init__(*args)
+from rooms.room import Door
 
 class Building:
-    def __init__(self, name, description, starting_room):
+    def __init__(self, name, description, starting_room, player):
         self.__name = name
         self.__description = description
         self.__starting_room = starting_room
         self.__current_room = starting_room
+        self.__player = player
 
     def __repr__(self):
         return f"{self.__name}: {self.__description}\nStart in {self.__starting_room.GetName()}"
@@ -30,6 +28,11 @@ class Building:
     
     def MoveToRoom(self, room):
         if room in self.__current_room.GetNeighbors():
-            self.__current_room = room
+            door = self.__current_room.GetDoor(room)
+            if isinstance(door, Door):
+                if not door.IsLocked() or door.UnlockDoor(self.__player):
+                    self.__current_room = room
+            else:
+                print(door) # Couldn't find a door to the requested room
         else:
-            raise MoveError(f"You can't move to {room.GetName()}")
+            print(f"You can't move to {room.GetName()}")

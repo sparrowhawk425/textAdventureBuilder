@@ -1,7 +1,4 @@
-from characters.character import Character
-from characters.constants import player
-from items.item import Item
-from rooms.room import Room
+from characters.player import player
 from levels.manor import manor_house
 from commands.command import parse_command
 
@@ -9,11 +6,28 @@ def main():
     print("You can 'quit' at any time")
     name = input("What is your name? > ")
     player.SetName(name)
-    level = manor_house
+    print(f"Welcome {name}. Where would you like to go?")
+    
+    # Select level to play
+    levels = [manor_house]
+    level_desc = ""
+    for l in levels:
+        level_desc += f"'{l.GetName()}': {l.GetDescription()}\n"
+    level = None
+    while level is None:
+        print(level_desc)
+        level_name = input("Enter location: > ")
+        for l in levels:
+            if l.GetName().lower() == level_name.lower():
+                level = l
+        if level is None:
+            print("I didn't understand your selection. Tell me the name of the place you wish to visit")
+
     print(f"You have entered the {level.GetName()}")
     while True:
         current_room = level.GetCurrentRoom()
         print(f"You are currently in the {current_room.GetName()}")
+        print(current_room.GetDescription())
         if current_room.GetCharacter() is not None:
             print(f"You can see {current_room.GetCharacter().GetName()} standing here")
         if len(current_room.GetItems()) > 0:

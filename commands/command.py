@@ -67,6 +67,14 @@ class TalkCommand(Command):
 
     def Do(self):
         self.GetAction()(self.GetTarget())
+    
+class GoalsCommand(Command):
+
+    def Do(self):
+        for goal in self.GetTarget().GetGoals():
+            if not goal.IsComplete():
+                print(goal)
+        return True
 
 class QuitCommand(Command):
 
@@ -92,6 +100,7 @@ class HelpCommand(Command):
         print("'inventory': look at your inventory")
         print("'look <object>': Get a description of the object")
         print("'talk <character>': Attempt to talk to <character>")
+        print("'goals': List the goals to win the game")
         print("'quit'|'q'|'exit': End your journey")
         print("'help': Get this message")
 
@@ -102,6 +111,7 @@ def transfer_item_from_room(room, player, item):
         removed_item = room.RemoveItem(item)
         if isinstance(removed_item, Item):
             player.AddItem(removed_item)
+            print(f"You pick up {removed_item.GetName()}")
             return
         print(removed_item)
         return
@@ -116,7 +126,6 @@ def parse_command(command, level, player):
     room = level.GetCurrentRoom()
     match name:
         case "move" | "go":
-            # TODO: How do door locking mechanics work?
             target_room = room.GetNeighbor(target)
             if isinstance(target_room, Room):
                 return MoveCommand(name, target_room, level.MoveToRoom)
@@ -144,6 +153,8 @@ def parse_command(command, level, player):
             if room.HasCharacter(target):
                 return TalkCommand(name, room.GetCharacter(), converse)
             return TalkCommand(name, target, lambda: print(f"Who are you trying to talk to? I don't see {target} here..."))
+        case "goals":
+            return GoalsCommand(name, player)
         case "help":
             return HelpCommand(name)
         case "quit" | "q" | "exit":
