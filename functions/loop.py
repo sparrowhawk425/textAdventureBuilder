@@ -1,0 +1,60 @@
+
+from commands.command import parse_command
+
+from levels.manor import manor_house
+
+class Exit:
+    def __init__(self):
+        self.__name = "Exit"
+        self.__desc = "Exit the game"
+    
+    def GetName(self):
+        return self.__name
+    
+    def GetDescription(self):
+        return self.__desc
+    
+exit_game = Exit()
+
+def level_select(name):
+    levels = [manor_house, exit_game]
+    print(f"Welcome {name}. Where would you like to go?")
+    level_desc = ""
+    for l in levels:
+        level_desc += f"'{l.GetName()}': {l.GetDescription()}\n"
+    level = None
+    while level is None:
+        print(level_desc)
+        level_name = input("Enter location: > ")
+        for l in levels:
+            if l.GetName().lower() == level_name.lower():
+                level = l
+        if level is None:
+            print("I didn't understand your selection. Tell me the name of the place you wish to visit")
+    if level == exit_game:
+        print("Thanks for playing")
+        exit(0)
+
+    print(f"You have entered the {level.GetName()}")
+    return level
+
+def game_loop(player, level):
+    while True:
+        current_room = level.GetCurrentRoom()
+        print(f"You are currently in the {current_room.GetName()}")
+        print(current_room.GetDescription())
+        if current_room.GetCharacter() is not None:
+            print(f"You can see {current_room.GetCharacter().GetName()} here")
+        if len(current_room.GetItems()) > 0:
+            if len(current_room.GetItems()) == 1:
+                print(f"There is {', '.join(list(map(lambda i: i.GetName(), current_room.GetItems())))} in the room")
+            else:
+                print(f"There are {', '.join(list(map(lambda i: i.GetName(), current_room.GetItems())))} in the room")
+
+        print(f"You can reach the {", ".join(list(map(lambda r: r.GetName(), current_room.GetNeighbors())))}")
+        command_string = input("\nWhat would you like to do? > ")
+        command = parse_command(command_string, level, player)
+        if not command.Do():
+            break
+        player.CheckGoals()
+        print("\n")

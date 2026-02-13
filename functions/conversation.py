@@ -25,7 +25,6 @@ class Command:
     def Do(self):
         raise NotImplementedError("This is not how we do it")
 
-
 class TakeFromCharacterCommand(Command):
 
     def __init__(self, name, target, character):
@@ -35,7 +34,7 @@ class TakeFromCharacterCommand(Command):
     def Do(self):
         item = self.GetTarget()
         print(f"You try to take {item.GetName()} from {self.__character.GetName()}")
-        if item.CanPickup():
+        if item.CanTake():
             give_item(self.__character, player, item)
         else:
             print(f"{self.__character.GetName()} wants to keep {item.GetName()}")
@@ -63,9 +62,13 @@ class InventoryCommand(Command):
 class GoalsCommand(Command):
 
     def Do(self):
+        have_goals = False
         for goal in self.GetTarget().GetGoals():
             if not goal.IsComplete():
+                have_goals = True
                 print(goal)
+        if not have_goals:
+            print("They have no particular ambitions. At the moment")
         return True
 
 class EndConversationCommand(Command):
@@ -133,8 +136,9 @@ def parse_command(command, character):
 
 def converse(character):
     while True:
+        print(character.GetDescription())
         character.Talk()
-        command_string = input("What do you wish to talk about? > ")
+        command_string = input("\nWhat do you wish to talk about? > ")
         command = parse_command(command_string, character)
         if not command.Do():
             break

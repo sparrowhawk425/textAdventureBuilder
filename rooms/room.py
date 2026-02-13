@@ -101,7 +101,7 @@ class Room:
     
     def RemoveItem(self, item):
         if item in self.__items:
-            if item.CanPickup():
+            if item.CanTake():
                 self.__items.remove(item)
                 return item
             return self.__cant_pick_it_up()

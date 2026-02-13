@@ -17,6 +17,9 @@ class Character:
     
     def SetName(self, name):
         self.__name = name
+
+    def GetDescription(self):
+        return self.__description
     
     def GetInventory(self):
         return self.__inventory
@@ -57,5 +60,6 @@ class Character:
 def give_item(from_char, to_char, item):
     print(f"{from_char.GetName()} gives {item.GetName()} to {to_char.GetName()}")
     from_char.RemoveItem(item)
+    item.SetCanTake(True)
     to_char.AddItem(item)
 

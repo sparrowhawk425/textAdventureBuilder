@@ -33,10 +33,8 @@ class MoveCommand(Command):
         super().__init__(name, target, action)
 
     def Do(self):
-        try:
-            self.GetAction()(self.GetTarget())
-        except Exception as e:
-            print(e)
+        self.GetAction()(self.GetTarget())
+        return True
 
 class TakeCommand(Command):
     def __init__(self, name, target, action, take_from, give_to):
@@ -45,7 +43,8 @@ class TakeCommand(Command):
         self.__give_to = give_to
 
     def Do(self):
-        result = self.GetAction()(self.__take_from, self.__give_to, self.GetTarget())
+        self.GetAction()(self.__take_from, self.__give_to, self.GetTarget())
+        return True
 
 class InventoryCommand(Command):
     def __init__(self, name, target):
@@ -53,13 +52,15 @@ class InventoryCommand(Command):
 
     def Do(self):
         print(self.GetTarget().GetInventory())
+        return True
 
 class LookCommand(Command):
     def __init__(self, name, target):
         super().__init__(name, target)
     
     def Do(self):
-        print(self.GetTarget())
+        print(self.GetTarget().GetDescription())
+        return True
 
 class TalkCommand(Command):
     def __init__(self, name, target, action):
@@ -67,6 +68,7 @@ class TalkCommand(Command):
 
     def Do(self):
         self.GetAction()(self.GetTarget())
+        return True
     
 class GoalsCommand(Command):
 
@@ -80,7 +82,7 @@ class QuitCommand(Command):
 
     def Do(self):
         print("I guess we're done here!")
-        exit(0)
+        return False
 
 class BadCommand(Command):
 
@@ -90,6 +92,7 @@ class BadCommand(Command):
         else:
             print("I'm afraid I don't understand")
             print("Do you need some 'help'?")
+        return True
 
 class HelpCommand(Command):
     def Do(self):
@@ -97,11 +100,11 @@ class HelpCommand(Command):
         print("'move <room>': Attempt to move to <room>")
         print("'go <room>': Attempt to move to <room>")
         print("'take <item>': Attempt to take <item>")
-        print("'inventory': look at your inventory")
+        print("'inventory [<character>]': look at character's inventory, or your own")
         print("'look <object>': Get a description of the object")
         print("'talk <character>': Attempt to talk to <character>")
         print("'goals': List the goals to win the game")
-        print("'quit'|'q'|'exit': End your journey")
+        print("'quit'|'exit': End your journey")
         print("'help': Get this message")
 
 
@@ -138,26 +141,43 @@ def parse_command(command, level, player):
                 return BadCommand(name, target, lambda:print("You can't take a person!"))
             return BadCommand(name, target, lambda: print(f"I can't find {target} in this room"))
         case "inventory":
-            return InventoryCommand(name, player)
+            if target is None:
+                return InventoryCommand(name, player)
+            character = room.GetCharacter()
+            if character is not None:
+                if character.GetName().lower() == target:
+                    return InventoryCommand(name, character)
+            return BadCommand(name, target, lambda: print(f"Couldn't find inventory of {target}"))
         case "look":
+            # Trying to look at the room
             if target is None or room.GetName().lower() == target:
                 return LookCommand(name, room)
+            # Are they trying to look at the character or one of their items?
             character = room.GetCharacter()
-            if character is not None and character.GetName().lower() == target:
-                return LookCommand(name, character)
+            if character is not None:
+                if character.GetName().lower() == target:
+                    return LookCommand(name, character)
+                thing = character.GetItem(target)
+                if isinstance(thing, Item):
+                    return LookCommand(name, thing)
+            # Are they looking at an item in the room?
             thing = room.GetItem(target)
+            if isinstance(thing, Item):
+                return LookCommand(name, thing)
+            # Are they looking at an item in player inventory?
+            thing = player.GetItem(target)
             if isinstance(thing, Item):
                 return LookCommand(name, thing)
             return BadCommand(name, target, lambda: print("I don't know what you are trying to look at"))
         case "talk":
             if room.HasCharacter(target):
                 return TalkCommand(name, room.GetCharacter(), converse)
-            return TalkCommand(name, target, lambda: print(f"Who are you trying to talk to? I don't see {target} here..."))
+            return BadCommand(name, target, lambda: print(f"Who are you trying to talk to? I don't see {target} here..."))
         case "goals":
             return GoalsCommand(name, player)
         case "help":
             return HelpCommand(name)
-        case "quit" | "q" | "exit":
+        case "quit" | "exit":
             return QuitCommand(name)
         case _:
             return BadCommand(name, target, lambda: print("I'm afraid I don't understand\nDo you need 'help'?"))
