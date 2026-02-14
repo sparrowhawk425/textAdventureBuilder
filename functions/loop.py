@@ -2,6 +2,7 @@
 from commands.command import parse_command
 
 from levels.manor import manor_house
+from levels.zoo import zoo
 
 class Exit:
     def __init__(self):
@@ -17,7 +18,7 @@ class Exit:
 exit_game = Exit()
 
 def level_select(name):
-    levels = [manor_house, exit_game]
+    levels = [manor_house, zoo, exit_game]
     print(f"Welcome {name}. Where would you like to go?")
     level_desc = ""
     for l in levels:
@@ -47,9 +48,9 @@ def game_loop(player, level):
             print(f"You can see {current_room.GetCharacter().GetName()} here")
         if len(current_room.GetItems()) > 0:
             if len(current_room.GetItems()) == 1:
-                print(f"There is {', '.join(list(map(lambda i: i.GetName(), current_room.GetItems())))} in the room")
+                print(f"There is {', '.join(list(map(lambda i: i.GetName(), current_room.GetItems())))} here")
             else:
-                print(f"There are {', '.join(list(map(lambda i: i.GetName(), current_room.GetItems())))} in the room")
+                print(f"There are {', '.join(list(map(lambda i: i.GetName(), current_room.GetItems())))} here")
 
         print(f"You can reach the {", ".join(list(map(lambda r: r.GetName(), current_room.GetNeighbors())))}")
         command_string = input("\nWhat would you like to do? > ")
@@ -57,4 +58,5 @@ def game_loop(player, level):
         if not command.Do():
             break
         player.CheckGoals()
+        current_room.CheckGoals()
         print("\n")

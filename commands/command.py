@@ -1,4 +1,3 @@
-from characters.character import Character
 from items.item import Item
 from rooms.room import Room
 
@@ -43,7 +42,23 @@ class TakeCommand(Command):
         self.__give_to = give_to
 
     def Do(self):
-        self.GetAction()(self.__take_from, self.__give_to, self.GetTarget())
+        item = self.GetTarget()
+        if not item.CanTake():
+            print(item.CantPickItUp())
+        else:
+            self.GetAction()(self.__take_from, self.__give_to, self.GetTarget())
+        return True
+    
+class DropCommand(Command):
+    def __init__(self, name, target, room, character):
+        self.__room = room
+        self.__character = character
+        super().__init__(name, target)
+
+    def Do(self):
+        print(f"You drop {self.GetTarget().GetName()}")
+        self.__character.RemoveItem(self.GetTarget())
+        self.__room.AddItem(self.GetTarget())
         return True
 
 class InventoryCommand(Command):
@@ -100,6 +115,7 @@ class HelpCommand(Command):
         print("'move <room>': Attempt to move to <room>")
         print("'go <room>': Attempt to move to <room>")
         print("'take <item>': Attempt to take <item>")
+        print("'drop <item>': Drop an item")
         print("'inventory [<character>]': look at character's inventory, or your own")
         print("'look <object>': Get a description of the object")
         print("'talk <character>': Attempt to talk to <character>")
@@ -107,6 +123,7 @@ class HelpCommand(Command):
         print("'quit'|'exit': End your journey")
         print("'help': Get this message")
 
+        return True
 
 def transfer_item_from_room(room, player, item):
     '''Helper function to transfer item to player'''
@@ -123,9 +140,11 @@ def transfer_item_from_room(room, player, item):
 def parse_command(command, level, player):
     '''Parse the command string and create the appropriate command'''
 
-    components = command.split(maxsplit=1)
+    components = command.strip().lower().split(maxsplit=1)
+    if len(components) == 0:
+        return BadCommand("empty", "empty", lambda: print("Can you speak up? I didn't hear you"))
     name = components[0].lower()
-    target = None if len(components) == 1 else components[1].lower()
+    target = None if len(components) == 1 else components[1]
     room = level.GetCurrentRoom()
     match name:
         case "move" | "go":
@@ -140,6 +159,11 @@ def parse_command(command, level, player):
             if room.HasCharacter(target):
                 return BadCommand(name, target, lambda:print("You can't take a person!"))
             return BadCommand(name, target, lambda: print(f"I can't find {target} in this room"))
+        case "drop":
+            target_item = player.GetItem(target)
+            if target_item is None:
+                return BadCommand(name, target, lambda: print(f"You can't drop {target} if you don't have it"))
+            return DropCommand(name, target_item, room, player)
         case "inventory":
             if target is None:
                 return InventoryCommand(name, player)

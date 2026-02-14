@@ -36,7 +36,7 @@ ledger = Item("Ledger", "A book filled with records of the manor's finances", ca
 study_key = Item("Study Key", "A key to the Study", can_take=False)
 
 # Sommelier
-corkscrew = Item("Corkscrew", "A simple but effective corkscrew for uncorking wine bottles", can_take=False)
+wine_bottle = Item("Wine Bottle", "A dusty bottle of wine from an excellent vintage", can_take=False)
 
 # House Maid
 root_cellar_key = Item("Root Cellar Key", "A key to the Root Cellar", can_take=False)
@@ -107,7 +107,7 @@ cleaning_rag = Item("Cleaning Rag", "A discarded cleaning rag. It still looks cl
 jar_of_tomatoes = Item("Jar of Tomatoes", "A sealed mason jar filled with canned tomatoes")
 
 # Wine Cellar
-wine_bottle = Item("Wine Bottle", "A dusty bottle of wine from an excellent vintage")
+corkscrew = Item("Corkscrew", "A simple but effective corkscrew for uncorking wine bottles")
 
 # Servant's Quarters
 firewood = Item("Firewood", "A sturdy block of firewood, cut and ready for the stove")
@@ -163,7 +163,7 @@ scullery_maid = Character("Scullery Maid", "A distracted-looking scullery maid s
                           [bobby_pin], ["Do you know where the canned tomatoes are?", "What was I doing?"])
 valet = Character("Valet", "The baron's gentleman. He's well-dressed and ready to answer the Baron's every beck and call", [pocket_handkerchief], ["Pleased to make your acquaintance"])
 housekeeper = Character("Housekeeper", "The manor's housekeeper. Her dress is modest, black with a white apron over top.", [ledger, study_key], ["Sorry, but this isn't the place for you"])
-sommelier = Character("Sommelier", "The Baron's personal sommelier, who ensures the Baron is only served the best wines and spirits", [corkscrew], ["This is all far too expensive for you"])
+sommelier = Character("Sommelier", "The Baron's personal sommelier, who ensures the Baron is only served the best wines and spirits", [wine_bottle], ["This is all far too expensive for you"])
 house_maid = Character("House Maid", "A frantic house maid scrubbing fruitlessly at dirt on the window", items=[root_cellar_key],
                        talk_lines=["Why won't this stain come out? Oh, are you talking to me?", "Scrub, scrub, scrub...Sorry, you were saying?"])
 baron = Character("Baron", "The Baron and owner of the manor and surrounding land. He has an imperious air and seems to be in a foul mood, though you're not certain he has any others...", items=[solarium_key, unstrung_bow],
@@ -211,7 +211,7 @@ root_cellar = Room("Root Cellar", "The root cellar for storing root vegetables a
                    neighbors=[])
 root_cellar.AddNeighbor(cellar, Door(root_cellar, cellar, is_locked=True, key=root_cellar_key))
 wine_cellar = Room("Wine Cellar", "The manor's well-stocked wine cellar. It's filled with kegs of beer along with bottles and casks of various wines. I think there's a cask of Amontillado somewhere around here",
-                   sommelier, items=[wine_bottle], neighbors=[cellar])
+                   sommelier, items=[corkscrew], neighbors=[cellar])
 balcony = Room("Balcony", "The first floor balcony that rings the Great Hall. There are several bedrooms and other rooms accessible from here", neighbors=[entrance_hall])
 powder_room = Room("Powder Room", "The ladies' powder room. It colorfully decorated and contains all the luxuries a lady might need in privacy", items=[makeup_kit, lacquer],
                    neighbors=[balcony])
@@ -256,7 +256,7 @@ footman.AddGoal(HaveItemsGoal(footman,
                      ("I guess I don't need this key", give_item, (footman, player, servants_quarters_key))))
 footman.AddGoal(HaveItemsGoal(footman,
                      ("I can't think...I just...I really need something to calm my nerves", [mushrooms]),
-                     ("I don't need these matches right now...", give_item, (footman, player, matchbook))))
+                     ("I suppose I don't need these matches...", give_item, (footman, player, matchbook))))
 cook.AddGoal(HaveItemsGoal(cook,
                   ("I wish people would stop leaving glasses all around the house", [mug, cocktail_glass, shot_glass, chalice]),
                   ("You can have this clean glass, though I'll probably have to fetch it again myself...", give_item, (cook, player, wine_glass))))
@@ -281,7 +281,7 @@ housekeeper.AddGoal(HaveItemsGoal(housekeeper,
                          ("The Baron doesn't like to be disturbed, but he hates not being attended to more...", give_item, (housekeeper, player, study_key))))
 sommelier.AddGoal(HaveItemsGoal(sommelier,
                        ("I'm supposed to be preparing the wine menu for tonight, but I've forgotten what the cook is serving", [dinner_menu]),
-                       ("I guess you can have this...just don't open any of the bottles in here; you couldn't afford them", give_item, (sommelier, player, corkscrew))))
+                       ("I guess you can have this...just don't open any of the bottles in here; you couldn't afford them", give_item, (sommelier, player, wine_bottle))))
 gardener.AddGoal(HaveItemsGoal(gardener,
                       ("I'm supposed to be watering the plants, but I misplaced my watering can", [watering_can]),
                       ("You can have this potted plant. It's good at clearing dust from the air", give_item, (gardener, player, potted_plant))))

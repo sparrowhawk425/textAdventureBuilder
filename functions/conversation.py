@@ -99,7 +99,7 @@ class HelpCommand(Command):
 
 
 def parse_command(command, character):
-    components = command.lower().split(maxsplit=1)
+    components = command.strip().lower().split(maxsplit=1)
     name = components[0]
     target = None if len(components) == 1 else components[1]
     match name:

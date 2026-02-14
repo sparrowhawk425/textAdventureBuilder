@@ -42,25 +42,6 @@ class Door:
         
         print(self.__locked_str)
         return False
- 
-def cant_pick_it_up():
-    lines = [
-            "You can't pick that up",
-            "No really, you can't pick that up",
-            "Are you dense? You can't pick that up",
-            "Read my lips. You. Can't. Pick. That. Up.",
-            "I give up. :( You've broken my spirit with your stupid attempts to pick that up",
-            ":( Maybe if I ignore you, you'll go away",
-            "**sigh**"
-    ]
-    idx = 0
-    def wrapper():
-        nonlocal lines
-        nonlocal idx
-        line = lines[idx]
-        idx = (idx + 1) % len(lines)
-        return line
-    return wrapper
 
 class Room:
     def __init__(self, name, description, character=None, items=[], neighbors=[]):
@@ -70,7 +51,7 @@ class Room:
         self.__items = items
         self.__neighbors = []
         self.__doors = {}
-        self.__cant_pick_it_up = cant_pick_it_up()
+        self.__goals = []
         self.AddNeighbors(neighbors)
 
     def __repr__(self):
@@ -99,12 +80,14 @@ class Room:
                 return item
         return None
     
+    def AddItem(self, item):
+        if item not in self.__items:
+            self.__items.append(item)
+
     def RemoveItem(self, item):
         if item in self.__items:
-            if item.CanTake():
-                self.__items.remove(item)
-                return item
-            return self.__cant_pick_it_up()
+            self.__items.remove(item)
+            return item
         return f"I don't see {item} here"
 
     def HasCharacter(self, name):
@@ -139,3 +122,14 @@ class Room:
         if room in self.__doors:
             return self.__doors[room]
         return f"I don't see a way to reach {room.GetName()}"
+    
+    def AddGoal(self, goal):
+        self.__goals.append(goal)
+
+    def CheckGoals(self):
+        for goal in self.__goals:
+            goal.Check()
+    
+def transform_item(room, old_item, new_item):
+    room.RemoveItem(old_item)
+    room.AddItem(new_item)
