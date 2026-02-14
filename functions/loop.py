@@ -41,6 +41,15 @@ def level_select(name):
 
 def game_loop(player, level):
     while True:
+        if player.HasWon():
+            keep_playing = ""
+            while keep_playing != "yes" and keep_playing != "y" and keep_playing != "no" and keep_playing != "n":
+                keep_playing = input(f"Do you want to keep playing?[y/n] > ")
+                keep_playing = keep_playing.strip().lower()
+            if keep_playing == "no" or keep_playing == "n":
+                break
+            player.SetHasWon(False)
+            print("Remember, you can 'quit' at any time")
         current_room = level.GetCurrentRoom()
         print(f"You are currently in the {current_room.GetName()}")
         print(current_room.GetDescription())

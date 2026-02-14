@@ -38,3 +38,6 @@ class Inventory:
     
     def HaveItem(self, item):
         return item in self.__items
+    
+    def Clear(self):
+        self.__items = []

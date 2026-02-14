@@ -130,6 +130,7 @@ class Room:
         for goal in self.__goals:
             goal.Check()
     
-def transform_item(room, old_item, new_item):
+def transform_item(room, old_item, new_item, description):
+    print(description)
     room.RemoveItem(old_item)
     room.AddItem(new_item)

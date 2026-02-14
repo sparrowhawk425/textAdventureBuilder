@@ -74,7 +74,7 @@ horse_painting = Item("Painting of a Horse", "An impressionist painting of a hor
 shot_glass = Item("Shot Glass", "A whiskey shot glass")
 
 # Parlor
-grand_piano = Item("Grand Piano", "An eye-catching mahogany grand piano. It shows signs of use, but it's perfectly in tune", can_take=False)
+grand_piano = Item("Grand Piano", "An eye-catching mahogany grand piano. It shows signs of use, but it's perfectly in tune", can_take=False, cant_pick_it_up_lines=["It's too big", "It's too heavy", "It's huge, what did you expect?", "Do you think you can fit that in your pocket?"])
 flower_vase = Item("Flower Vase", "A simple vase filled with a bouquet of fresh roses")
 
 # Ballroom
@@ -299,6 +299,7 @@ groundskeeper.AddGoal(HaveItemsGoal(groundskeeper,
 player.AddGoal(HaveItemsGoal(player,
                     ("I misplaced several of my possessions somewhere in the manor. I hope nobody ran off with them",
                      [wallet, jaunty_hat, monogrammed_handkerchief, statuette, unstrung_bow]),
-                    ("I'll have everything I need", win, (player,))))
+                    ("I'll have everything I need", win, (player, f"Congratulations {player.GetName()}! You found all your stuff. Nobody took it"))))
+# player.AddGoal(HaveItemsGoal(player, ("I need a vase", [decorative_vase]), ("I win", win, (player, f"Congratulations! You found all your stuff. Nobody took it"))))
 
 manor_house = Building("Baronial Manor", "A large manor house a few centuries old, but well-preserved", entrance_hall, player)
