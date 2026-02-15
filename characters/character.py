@@ -8,6 +8,7 @@ class Character:
         self.__inventory = Inventory(self, items)
         self.__talk_lines = talk_lines
         self.__goals = []
+        self.__wont_take = []
 
     def __repr__(self):
         return f"{self.__name}: {self.__description}\n{self.__inventory}"
@@ -31,7 +32,8 @@ class Character:
         return name in map(lambda i: i.GetName().lower(), self.__inventory.GetItems())
     
     def AddItem(self, item):
-        self.__inventory.AddItem(item)
+        if item not in self.__wont_take:
+            self.__inventory.AddItem(item)
 
     def GetItem(self, name):
         return self.__inventory.GetItem(name)
@@ -57,9 +59,23 @@ class Character:
         for goal in self.__goals:
             goal.Check()
 
+    def AddWontTake(self, item):
+        self.__wont_take.append(item)
+
+    def RemoveWontTake(self, item):
+        self.__wont_take.remove(item)
+
+    def WontTake(self, item):
+        return item in self.__wont_take
+
 def give_item(from_char, to_char, item):
     print(f"{from_char.GetName()} gives {item.GetName()} to {to_char.GetName()}")
     from_char.RemoveItem(item)
     item.SetCanTake(True)
     to_char.AddItem(item)
 
+def add_item(actor, item, container, owner):
+    print(f"{actor.GetName()} adds {item.GetName()} to {container.GetName()}")
+    container.AddItem(item)
+    give_item(actor, owner, container)
+    actor.AddWontTake(container)

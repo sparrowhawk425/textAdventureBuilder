@@ -53,3 +53,26 @@ class Item:
 
     def CantPickItUp(self):
         return self.__cant_pick_it_up()
+    
+class Container(Item):
+    def __init__(self, name, description, owner=None, can_take=True, cant_pick_it_up_lines=[]):
+        self.__items = []
+        super().__init__(name, description, owner, can_take, cant_pick_it_up_lines)
+
+    def AddItem(self, item):
+        self.__items.append(item)
+
+    def GetItem(self, name):
+        for item in self.__items:
+            if item.GetName().lower() == name.lower():
+                return item
+        return None
+    
+    def HasItem(self, item):
+        return item in self.__items
+
+    def GetDescription(self):
+        str = super().GetDescription()
+        if len(self.__items) > 0:
+            str += f" Has: {', '.join(map(lambda i: i.GetDescription(), self.__items))}"
+        return str

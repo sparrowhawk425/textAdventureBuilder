@@ -7,6 +7,7 @@ class Building:
         self.__starting_room = starting_room
         self.__current_room = starting_room
         self.__player = player
+        self.__player_goals = []
 
     def __repr__(self):
         return f"{self.__name}: {self.__description}\nStart in {self.__starting_room.GetName()}"
@@ -25,6 +26,13 @@ class Building:
     
     def GetAdjoiningRooms(self):
         return self.__current_room.GetNeighbors()
+    
+    def AddPlayerGoal(self, goal):
+        self.__player_goals.append(goal)
+
+    def SetPlayerGoals(self, player):
+        for goal in self.__player_goals:
+            player.AddGoal(goal)
     
     def MoveToRoom(self, room):
         if room in self.__current_room.GetNeighbors():

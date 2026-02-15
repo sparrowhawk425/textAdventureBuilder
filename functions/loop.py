@@ -6,7 +6,7 @@ from levels.zoo import zoo
 
 class Exit:
     def __init__(self):
-        self.__name = "Exit"
+        self.__name = "Quit"
         self.__desc = "Exit the game"
     
     def GetName(self):
@@ -27,9 +27,11 @@ def level_select(name):
     while level is None:
         print(level_desc)
         level_name = input("Enter location: > ")
-        for l in levels:
-            if l.GetName().lower() == level_name.lower():
-                level = l
+        level_name = level_name.strip().lower()
+        for lev in levels:
+            if lev.GetName().lower() == level_name:
+                level = lev
+                break
         if level is None:
             print("I didn't understand your selection. Tell me the name of the place you wish to visit")
     if level == exit_game:

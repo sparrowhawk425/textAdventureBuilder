@@ -11,8 +11,10 @@ class Player(Character):
     def SetHasWon(self, has_won):
         self.__has_won = has_won
 
-    def ClearInventory(self):
+    def Clear(self):
         self.GetInventory().Clear()
+        self.GetGoals().clear()
+        self.__has_won = False
 
 player = Player("Nobody", "The player of this game")
 

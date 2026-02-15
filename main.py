@@ -12,8 +12,8 @@ def main():
         level = level_select(name)
         # Perform main game loop
         player.SetName(name)
-        player.ClearInventory()
-        player.SetHasWon(False)
+        player.Clear()
+        level.SetPlayerGoals(player)
         game_loop(player, level)
 
 

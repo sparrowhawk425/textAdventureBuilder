@@ -47,7 +47,10 @@ class GiveToCharacterCommand(Command):
     
     def Do(self):
         item = self.GetTarget()
-        give_item(player, self.__character, item)
+        if not self.__character.WontTake(item):
+            give_item(player, self.__character, item)
+        else:
+            print(f"{self.__character.GetName()} doesn't want {item.GetName()}")
         return True
 
 class InventoryCommand(Command):

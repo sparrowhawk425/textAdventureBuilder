@@ -296,10 +296,10 @@ groundskeeper.AddGoal(HaveItemsGoal(groundskeeper,
                            ("I'll share my tobacco with you. Though the Baron's always taking my stash", give_item, (groundskeeper, player, tobacco_pouch))))
 
 
-player.AddGoal(HaveItemsGoal(player,
-                    ("I misplaced several of my possessions somewhere in the manor. I hope nobody ran off with them",
-                     [wallet, jaunty_hat, monogrammed_handkerchief, statuette, unstrung_bow]),
-                    ("I'll have everything I need", win, (player, f"Congratulations {player.GetName()}! You found all your stuff. Nobody took it"))))
 # player.AddGoal(HaveItemsGoal(player, ("I need a vase", [decorative_vase]), ("I win", win, (player, f"Congratulations! You found all your stuff. Nobody took it"))))
 
 manor_house = Building("Baronial Manor", "A large manor house a few centuries old, but well-preserved", entrance_hall, player)
+manor_house.AddPlayerGoal(HaveItemsGoal(player,
+                    ("I misplaced several of my possessions somewhere in the manor. I hope nobody ran off with them",
+                     [wallet, jaunty_hat, monogrammed_handkerchief, statuette, unstrung_bow]),
+                    ("I'll have everything I need", win, (player, f"Congratulations {player.GetName()}! You found all your stuff. Nobody took it"))))
