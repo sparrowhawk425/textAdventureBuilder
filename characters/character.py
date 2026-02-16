@@ -67,15 +67,3 @@ class Character:
 
     def WontTake(self, item):
         return item in self.__wont_take
-
-def give_item(from_char, to_char, item):
-    print(f"{from_char.GetName()} gives {item.GetName()} to {to_char.GetName()}")
-    from_char.RemoveItem(item)
-    item.SetCanTake(True)
-    to_char.AddItem(item)
-
-def add_item(actor, item, container, owner):
-    print(f"{actor.GetName()} adds {item.GetName()} to {container.GetName()}")
-    container.AddItem(item)
-    give_item(actor, owner, container)
-    actor.AddWontTake(container)

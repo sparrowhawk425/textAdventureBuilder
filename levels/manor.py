@@ -1,5 +1,5 @@
 from characters.character import Character
-from characters.character import give_item
+from functions.utility import give_item
 from characters.goal import HaveItemsGoal
 from items.item import Item
 from rooms.room import Room
@@ -250,44 +250,44 @@ master_bedroom.AddNeighbor(gardens, Door(master_bedroom, gardens, is_one_way=Tru
 # Goals
 butler.AddGoal(HaveItemsGoal(butler, 
                     ("If you insist, I could really use a cloth to clean my spectacles", [pocket_handkerchief]),
-                    ("You may visit the guest bedroom", give_item, (butler, player, guest_bedroom_key))))
+                    ("you may visit the guest bedroom", give_item, (butler, player, guest_bedroom_key))))
 footman.AddGoal(HaveItemsGoal(footman,
-                     ("These people get on my nerves. I need something to take the edge off", [hip_flask]),
+                     ("these people get on my nerves. I need something to take the edge off", [hip_flask]),
                      ("I guess I don't need this key", give_item, (footman, player, servants_quarters_key))))
 footman.AddGoal(HaveItemsGoal(footman,
                      ("I can't think...I just...I really need something to calm my nerves", [mushrooms]),
                      ("I suppose I don't need these matches...", give_item, (footman, player, matchbook))))
 cook.AddGoal(HaveItemsGoal(cook,
                   ("I wish people would stop leaving glasses all around the house", [mug, cocktail_glass, shot_glass, chalice]),
-                  ("You can have this clean glass, though I'll probably have to fetch it again myself...", give_item, (cook, player, wine_glass))))
+                  ("you can have this clean glass, though I'll probably have to fetch it again myself...", give_item, (cook, player, wine_glass))))
 scullery_maid.AddGoal(HaveItemsGoal(scullery_maid,
                            ("I'm looking for some canned tomatoes", [jar_of_tomatoes]),
-                           ("You can have this extra bobby pin", give_item, (scullery_maid, player, bobby_pin))))
+                           ("you can have this extra bobby pin", give_item, (scullery_maid, player, bobby_pin))))
 valet.AddGoal(HaveItemsGoal(valet,
                    ("I need to fix a few items of the Baron's but I can't find my kit", [needle_and_thread]),
                    ("I don't need this handkerchief right now", give_item, (valet, player, pocket_handkerchief))))
 house_maid.AddGoal(HaveItemsGoal(house_maid, 
                         ("I really need soap and water to get this dirt out", [bar_of_soap, bucket_of_water, cleaning_rag]),
-                        ("Oh, I don't even know why I have this key", give_item, (house_maid, player, root_cellar_key))))
+                        ("oh, I don't even know why I have this key", give_item, (house_maid, player, root_cellar_key))))
 baron.AddGoal(HaveItemsGoal(baron,
-                   ("If you insist on invading my personal space, I could really use a drink",
+                   ("if you insist on invading my personal space, I could really use a drink",
                     [wine_bottle, corkscrew, wine_glass]),
-                   ("You may visit the Solarium. I think I left my pipe up there", give_item, (baron, player, solarium_key))))
+                   ("you may visit the Solarium. I think I left my pipe up there", give_item, (baron, player, solarium_key))))
 baron.AddGoal(HaveItemsGoal(baron,
                    ("I seem to have misplaced my pipe", [matchbook, tobacco_pouch, smoking_pipe]),
-                   ("You can have this old bow passed down through my family. It's broken and I don't want it anymore", give_item, (baron, player, unstrung_bow))))
+                   ("you can have this old bow passed down through my family. It's broken and I don't want it anymore", give_item, (baron, player, unstrung_bow))))
 housekeeper.AddGoal(HaveItemsGoal(housekeeper,
-                         ("This room could really use something for all the dust. The maids don't have much incentive to clean in here", [potted_plant]),
-                         ("The Baron doesn't like to be disturbed, but he hates not being attended to more...", give_item, (housekeeper, player, study_key))))
+                         ("this room could really use something for all the dust. The maids don't have much incentive to clean in here", [potted_plant]),
+                         ("the Baron doesn't like to be disturbed, but he hates not being attended to more...", give_item, (housekeeper, player, study_key))))
 sommelier.AddGoal(HaveItemsGoal(sommelier,
                        ("I'm supposed to be preparing the wine menu for tonight, but I've forgotten what the cook is serving", [dinner_menu]),
                        ("I guess you can have this...just don't open any of the bottles in here; you couldn't afford them", give_item, (sommelier, player, wine_bottle))))
 gardener.AddGoal(HaveItemsGoal(gardener,
                       ("I'm supposed to be watering the plants, but I misplaced my watering can", [watering_can]),
-                      ("You can have this potted plant. It's good at clearing dust from the air", give_item, (gardener, player, potted_plant))))
+                      ("you can have this potted plant. It's good at clearing dust from the air", give_item, (gardener, player, potted_plant))))
 curator.AddGoal(HaveItemsGoal(curator,
                      ("I need something to help protect this damaged sketch by the late Baroness", [lacquer]),
-                     ("You can have my flask. I keep trying to quit", give_item, (curator, player, hip_flask))))
+                     ("you can have my flask. I keep trying to quit", give_item, (curator, player, hip_flask))))
 governess.AddGoal(HaveItemsGoal(governess,
                        ("I really want to look my best", [makeup_kit]),
                        ("I think the valet dropped his sewing kit", give_item, (governess, player, needle_and_thread))))
