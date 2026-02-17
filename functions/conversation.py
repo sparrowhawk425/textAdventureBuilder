@@ -1,5 +1,5 @@
 from characters.player import player
-from functions.utility import give_item
+from functions.goals import give_item
 
 class Command:
     def __init__(self, name, target=None, action=None):

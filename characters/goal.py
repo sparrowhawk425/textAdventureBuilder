@@ -1,5 +1,7 @@
 from functools import reduce
 
+from characters.character import Character
+
 class Goal:
     '''
     A Goal has a list of predicates that when all are true activate the reward.
@@ -33,12 +35,13 @@ class Goal:
     
     def Check(self):
         if self.IsComplete() and not self.__reward_given:
-            print(f"{self.__owner.GetName()}: Thank you kindly")
+            if isinstance(self.__owner, Character):
+                print(f"{self.__owner.GetName()}: Thank you kindly")
             self.__reward(*self.__reward_args)
             self.__reward_given = True
 
 class HaveItemsGoal(Goal):
-    '''A Goal that takes a list of items and builds a list of predicates checking if the owner possesses the items.'''
+    '''A Goal that takes a list of items and builds a list of predicates checking if the owner possesses every item.'''
 
     def __init__(self, owner, items_tup, reward_tup):
         self.__items = items_tup[1]
@@ -51,7 +54,20 @@ class HaveItemsGoal(Goal):
                 item.SetCanTake(False)
         return super().Check()
 
+class MissingItemsGoal(Goal):
+    '''A Goal that takes a list of items and builds a list of predicates checking if the owner does not possess any item.'''
+
+    def __init__(self, owner, items_tup, reward_tup):
+        self.__items = items_tup[1]
+        predicates_tup = (items_tup[0], list(map(lambda i: build_not_predicate(owner.HasItem, i), self.__items)))
+        super().__init__(owner, predicates_tup, reward_tup)
+
 def build_predicate(obj_func, *args):
     def pred():
         return obj_func(*args)
+    return pred
+
+def build_not_predicate(obj_func, *args):
+    def pred():
+        return not obj_func(*args)
     return pred

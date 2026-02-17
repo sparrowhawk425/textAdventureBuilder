@@ -1,5 +1,5 @@
 from characters.character import Character
-from functions.utility import give_item
+from functions.goals import give_item
 from characters.goal import HaveItemsGoal
 from items.item import Item
 from rooms.room import Room

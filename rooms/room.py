@@ -1,3 +1,4 @@
+from functools import reduce
 
 class Door:
     def __init__(self, room1, room2, is_one_way=False, is_locked=False, key=None, unlock_str="You unlocked the door", locked_str=""):
@@ -5,18 +6,24 @@ class Door:
         self.__room2 = room2
         self.__is_one_way = is_one_way
         self.__is_locked = is_locked
-        self.__key = key
+        self.__keys = []
         self.__unlock_str = unlock_str
         self.__locked_str = locked_str
-        if self.__locked_str == "" and self.__key is not None:
-            self.__locked_str = f"You need the {self.__key.GetName()} to get there"
+
+        if key is not None:
+            self.__keys.append(key)
+            if self.__locked_str == "":
+                self.__locked_str = f"You need the {key.GetName()} to get there"
+        else:
+            if self.__locked_str == "":
+                self.__locked_str = "I'm not sure how get through here"
 
     def __repr__(self):
         str = f"Door connects {self.__room1.GetName()} and {self.__room2.GetName()}"
         if self.__is_locked:
             str += " and is locked"
-            if self.__key is not None:
-                str += f" and is unlocked by {self.__key.GetName()}"
+            if len(self.__keys) > 0:
+                str += f" and is unlocked by {self.__keys[0].GetName()}"
         return str
     
     def GetConnectingRooms(self):
@@ -28,17 +35,24 @@ class Door:
     def IsOneWay(self):
         return self.__is_one_way
 
+    def AddKey(self, key):
+        self.__keys.append(key)
+    
+    def SetUnlockStr(self, unlock_str):
+        self.__unlock_str = unlock_str
+
+    def SetLockedStr(self, locked_str):
+        self.__locked_str = locked_str
+
     def UnlockDoor(self, character):
         if not self.__is_locked:
             print("The door is not locked")
             return True
-        if self.__key is None:
-            print("I'm not sure how to open this door")
-            return False
-        if character.HasItem(self.__key):
-            self.__is_locked = False
-            print(self.__unlock_str)
-            return True
+        if len(self.__keys) > 0:
+            if reduce(lambda k1, k2: k1 or k2, map(lambda k: character.HasItem(k), self.__keys)):
+                self.__is_locked = False
+                print(self.__unlock_str)
+                return True
         
         print(self.__locked_str)
         return False
@@ -67,6 +81,9 @@ class Room:
     
     def GetDescription(self):
         return self.__description
+    
+    def SetDescription(self, desc):
+        self.__description = desc
     
     def GetItems(self):
         return self.__items

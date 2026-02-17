@@ -24,3 +24,8 @@ def give_updated_item(from_obj, to_obj, old_item, new_item, description):
     '''Transform and give an item to a character'''
     transform_item(from_obj, old_item, new_item, description)
     give_item(from_obj, to_obj, new_item)
+
+def update_door(caller, room, key, locked_str):
+    door = caller.GetDoor(room)
+    door.AddKey(key)
+    door.SetLockedStr(locked_str)

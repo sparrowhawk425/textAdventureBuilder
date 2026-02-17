@@ -43,6 +43,8 @@ def level_select(name):
 
 def game_loop(player, level):
     while True:
+        if player.HasLost():
+            break
         if player.HasWon():
             keep_playing = ""
             while keep_playing != "yes" and keep_playing != "y" and keep_playing != "no" and keep_playing != "n":

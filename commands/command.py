@@ -92,6 +92,15 @@ class GoalsCommand(Command):
             if not goal.IsComplete():
                 print(goal)
         return True
+    
+class CombineCommand(Command):
+    def __init__(self, name, target, target2):
+        self.__item2 = target2
+        super().__init__(name, target)
+    
+    def Do(self):
+        #TODO: how do I setup the combined item options?
+        pass
 
 class QuitCommand(Command):
 
