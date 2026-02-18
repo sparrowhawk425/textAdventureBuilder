@@ -1,3 +1,4 @@
+
 # Goal utility functions
 
 def give_item(from_char, to_char, item):
@@ -25,7 +26,16 @@ def give_updated_item(from_obj, to_obj, old_item, new_item, description):
     transform_item(from_obj, old_item, new_item, description)
     give_item(from_obj, to_obj, new_item)
 
-def update_door(caller, room, key, locked_str):
-    door = caller.GetDoor(room)
+def update_door(room1, room2, key, locked_str):
+    door = room1.GetDoor(room2)
     door.AddKey(key)
     door.SetLockedStr(locked_str)
+
+def unlock_door(room1, room2):
+    door = room1.GetDoor(room2)
+    door.SetIsLocked(False)
+
+def remove_character(room, character, description):
+    print(description)
+    if room.HasCharacter(character):
+        room.RemoveCharacter(character)

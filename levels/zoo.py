@@ -6,6 +6,8 @@ from functions.goals import give_item
 from functions.goals import give_updated_item
 from functions.goals import transform_item
 from functions.goals import update_door
+from functions.goals import unlock_door
+from functions.goals import remove_character
 from items.item import Container
 from items.item import Item
 from rooms.room import Door
@@ -48,6 +50,8 @@ master_cable = Item("Master Cable", "I'm not sure what it's for, but The Toad is
 
 # Food Court Cafeteria Worker
 refillable_cup = Item("Cup", "A refillable drink cup for use in the Food Court", can_take=False)
+bison_burger = Item("Bison Burger", "It seems in poor taste, regardless whether it's truthful about its contents, though it certainly smells good", can_take=False)
+ostrich_nuggets = Item("Ostrich Nuggets", "It might just be a marketing ploy. A baffling one", can_take=False)
 
 # Sunny
 teething_ring = Item("Teething Ring", "A baby's teething ring that has seen a surprising amount of use", can_take=False)
@@ -105,11 +109,17 @@ peanut_shells = Item("Peanut Shells", "A scattered pile of peanut shells. Hope y
 # Meerkat Cage
 main_cable = Item("Cable", "A high voltage power cable")
 
+# North America Room
+bird_feather = Item("Bird Feather", "A feather dropped from a bird, possibly a crow or raven")
+
 # Amazon Room
 one_way_ticket = Item("Old Ticket", "An expired ticket")
 
 # Food Court Seating Area
 food_tray = Item("Food Tray", "A plastic tray for carrying food around the food court")
+
+# Food Court Refill Station
+spiked_coffee_cup = Item("Cup", "A cup filled with spiked not-coffee", can_take=False)
 
 # Food Court Kitchen
 vinegar = Item("Vinegar", "Bottle half-full of white vinegar")
@@ -117,6 +127,8 @@ oyster_sauce = Item("Oyster Sauce", "A bottle of oyster sauce.", can_take=False)
 
 # Utility Room
 step_ladder = Item("Step Ladder", "A step ladder. Useful for getting a step up")
+
+
 
 # Characters
 
@@ -153,17 +165,7 @@ herpetarium_stamp_machine = Character("Stamp Machine", "A stamp machine for the 
 herpetarium_stamp_machine.AddWontTake(gift_shop_stamp_card)
 
 
-meerkats = Character("Meerkats", "This is the meerkats living in the meerkat enclosure. It's not a hastily painted cardboard cut-out. That would be absurd.", items=[], talk_lines=[])
-dumbo = Character("Dumbo", "This elephant stands close to the walkway, staring forlornly at the sky and twitching his trunk in agitation", items=[],
-                   talk_lines=["You haven't seen the pink elephants anywhere, have you?", "Why do the birds get all the fun?"])
-
-mumble = Character("Mumble", "A dejected looking penguin with braces on both legs. He sits glumly on the edge of his enclosure", items=[spiffy_shoes],
-                   talk_lines=["Do I LOOK happy to you?", "I should never have gone on that journey. It was just a ring..."])
-bob = Character("Bob", "A large polar bear wearing sunglasses reclines in his enclosure", items=[green_tea],
-                talk_lines=["Honestly, I prefer tea...", "It's so awkward being put so close to the penguins. We're not even from the same hemisphere!"])
-
-
-
+# Bad
 piranha = Character("Piranha", "A small fish from the Amazon with incredibly sharp teeth and a bad attitude", items=[], talk_lines=["Nobody told me this would be a one-way ticket!"])
 snake = Character("Snake", "A python of moderate size. He sizes you up, but you're a little big for his taste. He's having a bad day, all around",
                   items=[], talk_lines=["I can crack any lock! So of course they put me in an enclosure without **any** locks!"])
@@ -172,20 +174,37 @@ wolf = Character("Wolf", "A timberwolf with a silvery coat. He gives you a sly l
 great_white_shark = Character("Great White Shark", "A great white shark swimming around a tiny enclosure. It looks like, if he had hair, he'd be having a bad hair day. You're not sure how you can tell...",
                               items=[], talk_lines=["You only think I'm a Great White because that's the role they want me to play..."])
 tarantula = Character("Tarantula", "A large tarantula spider. She seems to be dancing badly to a frantic tune; her legs constantly tripping over each other", items=[],
-                      talk_lines=["I can totally hack it...", "The jokes on them anyway, I'm not even venomous"])
+                      talk_lines=["I can totally hack it...", "The jokes on them anyway, my venom's not even deadly"])
+
+
+meerkats = Character("Meerkats", "This is the meerkats living in the meerkat enclosure. It's not a hastily painted cardboard cut-out. That would be absurd.", items=[], talk_lines=[])
+dumbo = Character("Jumbo Jr", "This elephant with large ears stands close to the walkway, staring forlornly at the sky and twitching his trunk in agitation", items=[],
+                   talk_lines=["You haven't seen the pink elephants anywhere, have you?", "Why do the birds get all the fun?"])
+
+mumble = Character("Mumble", "A dejected looking penguin with braces on both legs. He sits glumly on the edge of his enclosure", items=[spiffy_shoes],
+                   talk_lines=["Do I LOOK happy to you?", "I should never have gone on that journey. It was just a ring..."])
+bob = Character("Bob", "A large polar bear wearing sunglasses reclines in his enclosure", items=[green_tea],
+                talk_lines=["Honestly, I prefer tea...", "It's so awkward being put so close to the penguins. We're not even from the same hemisphere!"])
+
+raven = Character("The Raven", "A raven roosts on a bust of the goddess Athena overlooking the entryway. He's clutching something shiny in his talon", items=[aviary_token], talk_lines=["Nevermore", "Lenore?"])
 
 incredibly_deadly_viper = Character("Inky", "This is the incredibly deadly viper and he's utterly terrifying. You should run the other way. Immediately", items=[odd_apple],
                                     talk_lines=["Calm down. This is all a simple misunderstanding...", "<sigh> I really hate pranks", "I could use something to bite"])
 the_toad = Character("The Toad", "A puffed up and pompous cane toad. We are not amused", items=[ruby, master_cable],
                      talk_lines=["My master plan will soon come to fruition...", "One day, the King will remember me...", "I know you'll find this diverting"])
 
-cafeteria_worker = Character("Cafeteria Worker", "A bland cafeteria worker. I'm sure the food has more flavor", items=[refillable_cup], talk_lines=["Lunch, get yer lunch here!", "I'm not salty!"])
+cafeteria_worker = Character("Cafeteria Worker", "A bland cafeteria worker. I'm sure the food has more flavor", items=[refillable_cup, bison_burger, ostrich_nuggets],
+                             talk_lines=["Lunch, get yer lunch here!", "I'm not salty!"])
 sunny = Character("Sunny", "A toddler with a sunny disposition to go along with her name. She has an impressive set of incisors, which she enjoys showing off. Her siblings seem to be preoccupied",
                   items=[teething_ring], talk_lines=["Looking for...good...bites"])
 drinks_machine = Character("Drinks Machine", "The drinks machine at the Refilling Station. However, it seems to be broken; only the hot coffee nozzle seems to be working",
                            items=[], talk_lines=["Share and Enjoy!"])
 cook = Character("Cook", "A busy cook frantically preparing food for the food court patrons. She seems too distracted to pay you much attention", items=[cinnamon],
                  talk_lines=["You don't belong back here", "I'm terribly, terribly busy"])
+
+#TODO: trade game
+raffle_machine = Character("Raffle Machine", "A machine offering a chance for a prize based on your ticket number", items=[],
+                           talk_lines=["Insert your ticket, win a prize", "You could be our 1 millionth visitor!"])
 
 carpenter = Character("Carpenter", "A carpenter with a variety of woodworking tools on his belt. He seems to be on break, at the moment", items=[oyster_knife],
                       talk_lines=["Where'd that Walrus run off to?", "Hang on, the sea is not boiling hot...Why did he--?"])
@@ -206,6 +225,8 @@ gunther = Character("Auctioneer", "A auctioneer visiting the Aviary. He wears a 
 captain_sham = Character("Captain Sham", "A ship captain visiting the Aquarium. He has a peg leg, in this day and age. You get a sense of déjà vu", items=[],
                          talk_lines=["Avast! Have ye seen three young fishies around these parts?"])
 stephano = Character("Herpetologist", "A member of a herpetological society. He seems vaguely familiar", items=[], talk_lines=["Have you seen three...lizards running around here?"])
+
+
 
 # Rooms
 
@@ -229,7 +250,6 @@ meerkat_enclosure = Room("Meerkat Enclosure", "The enclosure where the meerkats 
                          character=meerkats, items=[], neighbors=[africa_promenade])
 meerkat_cage = Room("Meerkat Cage", "The inside of the meerkat cage. Now you're trapped and you'll never get out. Oh wait, meerkats can't climb a three foot wall. I guess you're okay",
                     items=[main_cable], neighbors=[])
-#meerkat_cage.AddNeighbor(meerkat_enclosure, Door(meerkat_cage, meerkat_enclosure, is_locked=True, key=None, locked_str="The cage wall is out of reach", unlock_str="You use the step ladder to climb over the wall"))
 elephant_enclosure = Room("Elephant Enclosure", "The enclosure for the majestic African elephants. Don't jump in all at once", character=dumbo, items=[peanut_shells], neighbors=[africa_promenade, meerkat_enclosure])
 
 polar_exhibit_entrance = Room("Polar Entrance", "The Polar Exhibit, showcasing the animals from colder climes. So cool!", character=polar_exhibit_stamp_machine,
@@ -237,6 +257,7 @@ polar_exhibit_entrance = Room("Polar Entrance", "The Polar Exhibit, showcasing t
 polar_promenade = Room("Polar Promenade", "The promenade for the Polar Exhibit. It's quite divisive", character=detective_dupin, items=[], neighbors=[polar_exhibit_entrance])
 penguin_enclosure = Room("Penguin Enclosure", "The enclosure for the penguins. I think I see Morgan Freeman in the bushes...", character=mumble, items=[], neighbors=[polar_promenade])
 polar_bear_enclosure = Room("Polar Bear Enclosure", "The enclosure for the polar bears.", character=bob, items=[], neighbors=[polar_promenade, penguin_enclosure])
+seal_enclosure = Room("Seal Enclosure", "The place to be a seal. It's got my approval", character=None, items=[], neighbors=[polar_promenade, polar_bear_enclosure])
 
 desert_exhibit_entrance = Room("Desert Entrance", "The Desert Exhibit, for animals used to running across hot sand day in, day out.", character=desert_exhibit_stamp_machine,
                                items=[], neighbors=[main_promenade])
@@ -249,16 +270,25 @@ prairie_exhibit_entrance = Room("Prairie Entrance", "The Prairie Exhibit, where 
 prairie_promenade = Room("Prairie Promenade", "The promenade for the Prairie Exhibit. Someone's built a little house here...", character=mattathias,
                          items=[], neighbors=[prairie_exhibit_entrance])
 prairie_predators = Room("Prairie Predators", "The area designated for the prairie predators. Not within 2 miles of a school", character=wolf, items=[], neighbors=[prairie_promenade])
+prairie_bison = Room("Bison Enclosure", "The enclosure for the bison and other non-carnivorous prairie animals", character=None, items=[], neighbors=[prairie_promenade, prairie_predators])
+prairie_burrowers = Room("Prairie Burrowers", "The enclosure for the burrowers of the prairie. Get ready to dig in", character=None, items=[], neighbors=[prairie_promenade, prairie_bison])
 
 aviary_entrance = Room("Aviary Entrance", "Entrance to the Aviary, home to birds of all varieties. I'm all atwitter!", character=aviary_stamp_machine,
                        items=[], neighbors=[main_promenade])
 aviary_promenade = Room("Aviary Promenade", "The promenade for the Aviary. You must realize by now, I'm just winging it", character=gunther,
                         items=[], neighbors=[aviary_entrance])
+north_america_room = Room("North American Birds", "The enclosure for the birds of North America. They seem to be birdcalling it in here...", character=raven, items=[bird_feather],
+                          neighbors=[aviary_promenade])
+tropical_rainforest_room = Room("Tropical Birds", "The enclosure for tropical birds and plants. There's a painting of a goat on one end the room and a crab on the other",
+                                character=None, items=[], neighbors=[aviary_promenade, north_america_room])
 
 aquarium_entrance = Room("Aquarium Entrance", "The entrance to the Aquarium. Seems fishy...", character=aquarium_stamp_machine, items=[], neighbors=[main_promenade])
 aquarium_promenade = Room("Aquarium Promenade", "The promenade for all the rooms of the aquarium. Finally", character=captain_sham, items=[], neighbors=[aquarium_entrance])
-amazon_room = Room("Amazon Room", "The Amazonian biome, where denizens of the Amazon live. While supplies last", character=piranha, items=[one_way_ticket], neighbors=[aquarium_promenade])
-ocean_room = Room("Ocean Room", "The ocean biome. A place for all the critters of the deep. It's all so profound.", character=great_white_shark, items=[], neighbors=[aquarium_promenade])
+freshwater_room = Room("Freshwater Fish", "The freshwater biome, where the fish and other underwater denizens enjoy a low-sodium diet", character=None, items=[], neighbors=[aquarium_promenade])
+amazon_room = Room("Amazon Room", "The Amazonian biome, where denizens of the Amazon live. While supplies last", character=piranha, items=[one_way_ticket], neighbors=[aquarium_promenade, freshwater_room])
+coastal_room = Room("Coastal Room", "The coastal biome. A place for ocean denizens that stick to the shallow end", character=None, items=[], neighbors=[aquarium_promenade])
+ocean_room = Room("Ocean Room", "The ocean biome. A place for all the critters of the deep. It's all so profound.", character=great_white_shark, items=[],
+                  neighbors=[aquarium_promenade, coastal_room])
 
 herpetarium_entrance = Room("Herpetarium Entrance", "The entrance to the Herpetarium, where the reptiles and amphibians live. The scale of this place!", character=herpetarium_stamp_machine,
                             items=[], neighbors=[main_promenade])
@@ -267,26 +297,28 @@ reptile_room = Room("Reptile Room", "Oddly unspecific, it's home to all manner o
                     character=incredibly_deadly_viper, items=[], neighbors=[herpetarium_promenade])
 amphibian_room = Room("Amphibian Room", "Not to be outdone, the amphibians had to have their own room too", character=the_toad, items=[], neighbors=[herpetarium_promenade, reptile_room])
 africa_room = Room("Africa Room", "Room for African reptiles. Clearly they're too good to reside with their brethren in the Africa Exhibit", character=snake,
-                   items=[], neighbors=[herpetarium_promenade, amphibian_room])
+                   items=[], neighbors=[herpetarium_promenade])
+south_america_room = Room("South American Room", "Room featuring South American reptiles and amphibians. Tree frogs and boa constrictors. They even have a dart board",
+                          character=None, items=[], neighbors=[herpetarium_promenade, africa_room])
 
 food_court = Room("Food Court", "Of course, the other captive audience needs food too. At completely reasonable prices. There are public restrooms here, a seating area and a kitchen where the food is prepared",
-                  character=cafeteria_worker, items=[abe], neighbors=[main_promenade])
+                  character=cafeteria_worker, items=[], neighbors=[main_promenade])
 food_court_seating_area = Room("Seating Area", "The seating area for the food court. There are various groups and families sitting here eating or waiting for food. Three unattended children stand out: a teenage girl with her hair tied up with a ribbon while fiddling with something on the table, a glasses-clad boy with his nose in a dusty tome, and a toddler. She flashes an impressive toothy grin when you look at her",
                     character=sunny, items=[food_tray], neighbors=[food_court, main_promenade])
-food_court_refill_station = Room("Refilling Station", "A drinks station for refilling drinks, so long as you have a cup.", character=drinks_machine, items=[], neighbors=[food_court, food_court_seating_area])
+food_court_refill_station = Room("Refill Station", "A drinks station for refilling drinks, so long as you have a cup.", character=drinks_machine, items=[], neighbors=[food_court, food_court_seating_area])
 food_court_kitchen = Room("Kitchen", "A hectic food court kitchen. There's only one cook working back here, slinging burgers (literally) and other food items at the serving counter", character=cook,
                           items=[vinegar, oyster_sauce], neighbors=[food_court])
 
-east_promenade = Room("East Promenade", "The promenade along the eastern edge of the park. You can reach several of the exhibits from here",items=[],
+east_promenade = Room("East Promenade", "The promenade along the eastern edge of the park. You can reach several of the exhibits from here", character=raffle_machine, items=[],
                       neighbors=[polar_promenade, aquarium_promenade, desert_promenade])
-west_promenade = Room("West Promenade", "The promenade along the western edge of the park. You can reach several of the exhibits from here", items=[],
+west_promenade = Room("West Promenade", "The promenade along the western edge of the park. You can reach several of the exhibits from here", items=[abe],
                       neighbors=[aviary_promenade, africa_promenade, herpetarium_promenade])
 
 construction_site_entrance = Room("Construction Site Entrance", "Part of the zoo is currently cordoned off and undergoing renovations. The fencing seems hastily erected and there is a gap between a couple of sections",
                          character=carpenter, items=[], neighbors=[prairie_promenade])
 construction_site = Room("Construction Site", "The construction site at the zoo. It seems they're building a second entrance to let even more people into the park. The new turnstiles have been installed and a technician is working on them.",
                          character=technician, items=[], neighbors=[])
-construction_site.AddNeighbor(construction_site_entrance, Door(construction_site, construction_site_entrance, is_locked=False,
+construction_site.AddNeighbor(construction_site_entrance, Door(construction_site, construction_site_entrance, is_locked=True,
                                                                unlock_str="You slip through the gap in the fencing", locked_str="The Carpenter glares at you"))
 utility_room = Room("Utility Room", "The utility room built to provide power to the new zoo entrance. There are damaged wires everywhere. The main trunk cable is missing and a display interface on the wall is dark",
                     character=None, items=[step_ladder], neighbors=[construction_site])
@@ -336,15 +368,22 @@ herpetarium_stamp_machine.AddGoal(HaveItemsGoal(herpetarium_stamp_machine, ("ins
 gift_shop_clerk.AddGoal(HaveItemsGoal(gift_shop_clerk, ("<sigh> give me a completed stamp card", [gift_shop_stamp_card]),
                                       ("you will get a...totally awesome prize", give_item, (gift_shop_clerk, player, awesome_gift))))
 
+# TODO: pick starting trade item
+raffle_machine.AddGoal(HaveItemsGoal(raffle_machine, ("your ticket could be a winner", [entrance_ticket]),
+                                     ("win a prize", give_item, (raffle_machine, player, "TODO: trade item"))))
 
 cafeteria_worker.AddGoal(HaveItemsGoal(cafeteria_worker, ("$5 for drinks. Free refills!", [abe]),
                                        ("here's your cup", give_item, (cafeteria_worker, player, refillable_cup))))
 sunny.AddGoal(HaveItemsGoal(sunny, ("good bites need...cinnamon", [cinnamon]),
                             ("my friend Inky likes biting", give_item, (sunny, player, teething_ring))))
 drinks_machine.AddGoal(HaveItemsGoal(drinks_machine, ("insert cup to fill", [refillable_cup]),
-                                     ("Share and Enjoy!", give_updated_item, (drinks_machine, player, refillable_cup, coffee_cup, "A hot, dark liquid sprays out of the nozzle into the cup"))))
+                                     ("Share and Enjoy!", give_updated_item, (drinks_machine, player, refillable_cup, spiked_coffee_cup, "A hot, dark liquid sprays out of the nozzle into the cup"))))
 cook.AddGoal(HaveItemsGoal(cook, ("I need the perfect ingredient to really make my food pop", ["TODO"]),
                            ("you can have this cinnamon, it's highly overrated anyway", give_item, (cook, player, cinnamon))))
+
+carpenter.AddGoal(HaveItemsGoal(carpenter, ("I could use some coffee", [coffee_cup]),
+                                ("I'd be happier", give_updated_item, (carpenter, player, coffee_cup, refillable_cup, 'In one long slurp, the Carpenter drinks the contents of the cup and hands the cup back. "Thanks!"'))))
+
 
 fulfillment = Item("Fulfillment", "Something The Toad will never have", can_take=False)
 contentment = Item("Contentment", "Something else The Toad will never find", can_take=False)
@@ -374,6 +413,11 @@ rubbish_bins.AddGoal(HaveItemsGoal(rubbish_bins, ("", [discarded_plastic_cup]),
 meerkat_enclosure.AddGoal(HaveItemsGoal(meerkat_enclosure, ("", [step_ladder]),
                                         ("", meerkat_enclosure.AddNeighbor, (meerkat_cage, Door(meerkat_enclosure, meerkat_cage)))))
 meerkat_cage.AddGoal(HaveItemsGoal(player, ("", [main_cable]), ("", meerkat_enclosure.SetDescription, ("The enclosure where the meerkats are currently residing.",))))
+
+construction_site_entrance.AddGoal(HaveItemsGoal(carpenter, ("", [spiked_coffee_cup]),
+                                    ("", unlock_door, (construction_site_entrance, construction_site))))
+construction_site_entrance.AddGoal(HaveItemsGoal(carpenter, ("", [spiked_coffee_cup]),
+                                ("", remove_character, (construction_site_entrance, carpenter, 'The Carpenter turns green. "What did you put in this coffee?" He goes running for the nearest restroom as fast as he can go'))))
 
 utility_room.AddGoal(HaveItemsGoal(utility_room, ("", [main_cable]),
                                    ("", utility_room.SetDescription, ("The utility room built to provide power to the new zoo entrance. There are damaged wires everywhere. The main trunk cable has been replaced and the display has lit up with a message: 'Server connection failed. Factory default settings applied. Current date: 1970-01-01'",))))

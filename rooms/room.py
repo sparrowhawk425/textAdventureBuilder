@@ -32,6 +32,9 @@ class Door:
     def IsLocked(self):
         return self.__is_locked
     
+    def SetIsLocked(self, is_locked):
+        self.__is_locked = is_locked
+    
     def IsOneWay(self):
         return self.__is_one_way
 
@@ -107,12 +110,22 @@ class Room:
             return item
         return f"I don't see {item} here"
 
-    def HasCharacter(self, name):
-        return self.__character is not None and self.__character.GetName().lower() == name
+    def HasCharacter(self, character):
+        return self.__character == character
     
+    def HasCharacterByName(self, name):
+        return self.__character is not None and self.__character.GetName().lower() == name
+
     def GetCharacter(self):
         return self.__character
-    
+
+    def AddCharacter(self, character):
+        self.__character = character
+
+    def RemoveCharacter(self, character):
+        if self.__character == character:
+            self.__character = None
+
     def GetNeighbors(self):
         return self.__neighbors
     

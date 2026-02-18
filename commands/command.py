@@ -165,7 +165,7 @@ def parse_command(command, level, player):
             target_item = room.GetItem(target)
             if target_item is not None:
                 return TakeCommand(name, target_item, transfer_item_from_room, room, player)
-            if room.HasCharacter(target):
+            if room.HasCharacterByName(target):
                 return BadCommand(name, target, lambda:print("You can't take a person!"))
             return BadCommand(name, target, lambda: print(f"I can't find {target} in this room"))
         case "drop":
@@ -203,7 +203,7 @@ def parse_command(command, level, player):
                 return LookCommand(name, thing)
             return BadCommand(name, target, lambda: print("I don't know what you are trying to look at"))
         case "talk":
-            if room.HasCharacter(target):
+            if room.HasCharacterByName(target):
                 return TalkCommand(name, room.GetCharacter(), converse)
             return BadCommand(name, target, lambda: print(f"Who are you trying to talk to? I don't see {target} here..."))
         case "goals":
