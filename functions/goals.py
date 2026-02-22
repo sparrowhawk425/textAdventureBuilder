@@ -8,6 +8,11 @@ def give_item(from_char, to_char, item):
     item.SetCanTake(True)
     to_char.AddItem(item)
 
+def give_items(from_char, to_char, items):
+    '''Transfer multiple items from one character to another character'''
+    for item in items:
+        give_item(from_char, to_char, item)
+
 def add_item(actor, item, container, owner):
     '''Add an item to a container item'''
     print(f"{actor.GetName()} adds {item.GetName()} to {container.GetName()}")
@@ -15,11 +20,20 @@ def add_item(actor, item, container, owner):
     give_item(actor, owner, container)
     actor.AddWontTake(container)
     
-def transform_item(room, old_item, new_item, description):
-    '''Transform an item in a room'''
+def transform_item(owner, old_item, new_item, description):
+    '''Transform an item'''
     print(description)
-    room.RemoveItem(old_item)
-    room.AddItem(new_item)
+    owner.RemoveItem(old_item)
+    owner.AddItem(new_item)
+    new_item.SetCanTake(True)
+
+def transform_items(owner, old_items, new_item, description):
+    '''Transform a set of items into something new'''
+    print(description)
+    for item in old_items:
+        owner.RemoveItem(item)
+    owner.AddItem(new_item)
+    new_item.SetCanTake(True)
 
 def give_updated_item(from_obj, to_obj, old_item, new_item, description):
     '''Transform and give an item to a character'''
@@ -39,3 +53,8 @@ def remove_character(room, character, description):
     print(description)
     if room.HasCharacter(character):
         room.RemoveCharacter(character)
+
+def replace_goal(room, old_goal, new_goal, description):
+    print(description)
+    room.RemoveGoal(old_goal)
+    room.AddGoal(new_goal)

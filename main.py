@@ -13,6 +13,7 @@ def main():
         # Perform main game loop
         player.SetName(name)
         player.Clear()
+        level.Clear()
         level.SetPlayerGoals(player)
         game_loop(player, level)
 

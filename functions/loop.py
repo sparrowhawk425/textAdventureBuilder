@@ -41,17 +41,22 @@ def level_select(name):
     print(f"You have entered the {level.GetName()}")
     return level
 
+# TODO: Can we reset the level if you step out and then return? Since the objects are currently in the global scope,
+#       they don't reset if you are able to return to the level select and reenter them. I can reset the starting room,
+#       but items, characters and rooms will all retain any modifications
 def game_loop(player, level):
     while True:
         if player.HasLost():
-            break
+            print("You lose!")
+            exit(0) # break
         if player.HasWon():
+            print("You win!")
             keep_playing = ""
             while keep_playing != "yes" and keep_playing != "y" and keep_playing != "no" and keep_playing != "n":
-                keep_playing = input(f"Do you want to keep playing?[y/n] > ")
+                keep_playing = input("Do you want to keep playing?[y/n] > ")
                 keep_playing = keep_playing.strip().lower()
             if keep_playing == "no" or keep_playing == "n":
-                break
+                exit(0) # break
             player.SetHasWon(False)
             print("Remember, you can 'quit' at any time")
         current_room = level.GetCurrentRoom()
@@ -69,7 +74,7 @@ def game_loop(player, level):
         command_string = input("\nWhat would you like to do? > ")
         command = parse_command(command_string, level, player)
         if not command.Do():
-            break
+            exit(0) # break
         player.CheckGoals()
         current_room.CheckGoals()
         print("\n")

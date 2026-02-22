@@ -9,6 +9,8 @@ class Character:
         self.__talk_lines = talk_lines
         self.__goals = []
         self.__wont_take = []
+        self.__secret_word = ""
+        self.__secret_action = None
 
     def __repr__(self):
         return f"{self.__name}: {self.__description}\n{self.__inventory}"
@@ -21,6 +23,8 @@ class Character:
 
     def GetDescription(self):
         return self.__description
+    def SetDescription(self, desc):
+        self.__description = desc
     
     def GetInventory(self):
         return self.__inventory
@@ -41,6 +45,9 @@ class Character:
     def RemoveItem(self, item):
         self.__inventory.RemoveItem(item)
 
+    def SetTalkLines(self, talk_lines):
+        self.__talk_lines = talk_lines
+        
     def Talk(self):
         size = len(self.__talk_lines)
         if size == 0:
@@ -55,6 +62,10 @@ class Character:
     def AddGoal(self, goal):
         self.__goals.append(goal)
 
+    def RemoveGoal(self, goal):
+        if goal in self.__goals:
+            self.__goals.remove(goal)
+
     def CheckGoals(self):
         for goal in self.__goals:
             goal.Check()
@@ -67,3 +78,24 @@ class Character:
 
     def WontTake(self, item):
         return item in self.__wont_take
+    
+    def GetSecretWord(self):
+        return self.__secret_word
+    
+    def SetSecretWord(self, word):
+        self.__secret_word = word.lower()
+    
+    def HasSecretWord(self):
+        return self.__secret_word != ""
+    
+    def GetSecretAction(self):
+        return self.__secret_action
+    
+    def SetSecretAction(self, f_action, args):
+        def wrapper():
+            f_action(*args)
+        self.__secret_action = wrapper
+
+    def PerformSecretAction(self):
+        if self.__secret_action is not None:
+            self.__secret_action()

@@ -155,6 +155,9 @@ class Room:
     
     def AddGoal(self, goal):
         self.__goals.append(goal)
+    
+    def RemoveGoal(self, goal):
+        self.__goals.remove(goal)
 
     def CheckGoals(self):
         for goal in self.__goals:

@@ -73,6 +73,16 @@ class GoalsCommand(Command):
         if not have_goals:
             print("They have no particular ambitions. At the moment")
         return True
+    
+class SecretWordCommand(Command):
+
+    def __init__(self, name, character):
+        self.__character = character
+        super().__init__(name)
+
+    def Do(self):
+        self.__character.PerformSecretAction()
+        return True
 
 class EndConversationCommand(Command):
 
@@ -135,6 +145,8 @@ def parse_command(command, character):
         case "help":
             return HelpCommand(name)
         case _:
+            if character.HasSecretWord() and name.lower() == character.GetSecretWord():
+                return SecretWordCommand(name, character)
             return BadTalkingCommand(name)
 
 def converse(character):

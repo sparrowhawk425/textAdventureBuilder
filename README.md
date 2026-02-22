@@ -14,3 +14,8 @@ By default, doors between rooms are unlocked, but it's possible to add a neighbo
 
 The other big feature is to define goals. You can create goals for characters, including the player, to change the gamestate in some manner. The main goal I've utilized is a trading system, by which the player gives a character a set of items and the character gives another item in exchange. But the goal system is designed to be extremely flexible. The base Goal class checks a list of predicates to see if all the requirements have been met and you can define your own predicates to create any kind of goal. Once the predicates are all met, the goal's reward will execute. The reward is similarly flexible and can be defined by any function. It can be used to give an item to the player, or to reveal hidden rooms or items, or anything you choose. I additionally added goals to the rooms, to be used as triggers. When a player is in a room and the conditions of the room's goals are met, the reward will trigger.
 
+## Future Enhancements
+
+Storing everything in the global state is not ideal. It was an easy way to construct everything for this first crack, but having a level-builder of some kind would probably be better. That would make it easier to reset or even possibly save game state.
+
+Make the Command parsing more customizable. As part of the level-builder, make the list of available commands customizable per-level. That way, levels with more features won't necessarily bloat the commands (that aren't useful) in simpler levels.

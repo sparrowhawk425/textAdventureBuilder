@@ -35,8 +35,6 @@ class Goal:
     
     def Check(self):
         if self.IsComplete() and not self.__reward_given:
-            if isinstance(self.__owner, Character):
-                print(f"{self.__owner.GetName()}: Thank you kindly")
             self.__reward(*self.__reward_args)
             self.__reward_given = True
 

@@ -56,7 +56,7 @@ class DropCommand(Command):
         super().__init__(name, target)
 
     def Do(self):
-        print(f"You drop {self.GetTarget().GetName()}")
+        print(f"You {self.GetName()} {self.GetTarget().GetName()}")
         self.__character.RemoveItem(self.GetTarget())
         self.__room.AddItem(self.GetTarget())
         return True
@@ -125,6 +125,7 @@ class HelpCommand(Command):
         print("'go <room>': Attempt to move to <room>")
         print("'take <item>': Attempt to take <item>")
         print("'drop <item>': Drop an item")
+        print("'throw <item>': Throw and drop an item")
         print("'inventory [<character>]': look at character's inventory, or your own")
         print("'look <object>': Get a description of the object")
         print("'talk <character>': Attempt to talk to <character>")
@@ -168,7 +169,7 @@ def parse_command(command, level, player):
             if room.HasCharacterByName(target):
                 return BadCommand(name, target, lambda:print("You can't take a person!"))
             return BadCommand(name, target, lambda: print(f"I can't find {target} in this room"))
-        case "drop":
+        case "drop" | "throw":
             target_item = player.GetItem(target)
             if target_item is None:
                 return BadCommand(name, target, lambda: print(f"You can't drop {target} if you don't have it"))

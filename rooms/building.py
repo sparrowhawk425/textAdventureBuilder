@@ -1,12 +1,14 @@
 from rooms.room import Door
 
+# TODO: incorporate level-specific command list?
 class Building:
-    def __init__(self, name, description, starting_room, player):
+    def __init__(self, name, description, starting_room, player, commands=[]):
         self.__name = name
         self.__description = description
         self.__starting_room = starting_room
         self.__current_room = starting_room
         self.__player = player
+        self.__commands = commands
         self.__player_goals = []
 
     def __repr__(self):
@@ -27,6 +29,9 @@ class Building:
     def GetAdjoiningRooms(self):
         return self.__current_room.GetNeighbors()
     
+    def GetCommands(self):
+        return self.__commands
+    
     def AddPlayerGoal(self, goal):
         self.__player_goals.append(goal)
 
@@ -34,6 +39,9 @@ class Building:
         for goal in self.__player_goals:
             player.AddGoal(goal)
     
+    def Clear(self):
+        self.__current_room = self.__starting_room
+
     def MoveToRoom(self, room):
         if room in self.__current_room.GetNeighbors():
             door = self.__current_room.GetDoor(room)
