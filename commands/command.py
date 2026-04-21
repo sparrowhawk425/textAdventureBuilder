@@ -1,18 +1,21 @@
+from characters.character import Character
+from characters.player import Player
 from items.item import Item
+from rooms.building import Building
 from rooms.room import Room
 
 from functions.conversation import converse
 
 class Command:
-    def __init__(self, name, target=None, action=None):
+    def __init__(self, name: str, target=None, action=None) -> None:
         self.__name = name
         self.__target = target
         self.__action = action
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"{self.__name} {self.__target}"
     
-    def GetName(self):
+    def GetName(self) -> str:
         return self.__name
     
     def GetTarget(self):
@@ -21,27 +24,27 @@ class Command:
     def GetAction(self):
         return self.__action
     
-    def HasAction(self):
+    def HasAction(self) -> bool:
         return self.__action is not None
     
-    def Do(self):
+    def Do(self) -> bool:
         raise NotImplementedError("This is not how we do it")
 
 class MoveCommand(Command):
-    def __init__(self, name, target, action):
+    def __init__(self, name: str, target, action) -> None:
         super().__init__(name, target, action)
 
-    def Do(self):
+    def Do(self) -> bool:
         self.GetAction()(self.GetTarget())
         return True
 
 class TakeCommand(Command):
-    def __init__(self, name, target, action, take_from, give_to):
+    def __init__(self, name: str, target, action, take_from, give_to) -> None:
         super().__init__(name, target, action)
         self.__take_from = take_from
         self.__give_to = give_to
 
-    def Do(self):
+    def Do(self) -> bool:
         item = self.GetTarget()
         if not item.CanTake():
             print(item.CantPickItUp())
@@ -50,67 +53,68 @@ class TakeCommand(Command):
         return True
     
 class DropCommand(Command):
-    def __init__(self, name, target, room, character):
+    def __init__(self, name: str, target, room: Room, character: Character) -> None:
         self.__room = room
         self.__character = character
         super().__init__(name, target)
 
-    def Do(self):
+    def Do(self) -> bool:
         print(f"You {self.GetName()} {self.GetTarget().GetName()}")
         self.__character.RemoveItem(self.GetTarget())
         self.__room.AddItem(self.GetTarget())
         return True
 
 class InventoryCommand(Command):
-    def __init__(self, name, target):
+    def __init__(self, name: str, target) -> None:
         super().__init__(name, target)
 
-    def Do(self):
+    def Do(self) -> bool:
         print(self.GetTarget().GetInventory())
         return True
 
 class LookCommand(Command):
-    def __init__(self, name, target):
+    def __init__(self, name: str, target) -> None:
         super().__init__(name, target)
     
-    def Do(self):
+    def Do(self) -> bool:
         print(self.GetTarget().GetDescription())
         return True
 
 class TalkCommand(Command):
-    def __init__(self, name, target, action):
+    def __init__(self, player: Player, name: str, target, action) -> None:
+        self.__player = player
         super().__init__(name, target, action)
 
-    def Do(self):
-        self.GetAction()(self.GetTarget())
+    def Do(self) -> bool:
+        self.GetAction()(self.__player, self.GetTarget())
         return True
     
 class GoalsCommand(Command):
 
-    def Do(self):
+    def Do(self) -> bool:
         for goal in self.GetTarget().GetGoals():
             if not goal.IsComplete():
                 print(goal)
         return True
     
 class CombineCommand(Command):
-    def __init__(self, name, target, target2):
+    def __init__(self, name: str, target, target2) -> None:
         self.__item2 = target2
         super().__init__(name, target)
     
-    def Do(self):
+    def Do(self) -> bool:
         #TODO: how do I setup the combined item options?
-        pass
+        return True
 
 class QuitCommand(Command):
 
-    def Do(self):
+    def Do(self) -> bool:
         print("I guess we're done here!")
         return False
 
 class BadCommand(Command):
 
-    def Do(self):
+    def Do(self) -> bool:
         if self.HasAction():
             self.GetAction()()
         else:
@@ -119,7 +123,7 @@ class BadCommand(Command):
         return True
 
 class HelpCommand(Command):
-    def Do(self):
+    def Do(self) -> bool:
         print("You can perform the following commands:")
         print("'move <room>': Attempt to move to <room>")
         print("'go <room>': Attempt to move to <room>")
@@ -135,7 +139,7 @@ class HelpCommand(Command):
 
         return True
 
-def transfer_item_from_room(room, player, item):
+def transfer_item_from_room(room: Room, player: Player, item: Item) -> None:
     '''Helper function to transfer item to player'''
     if room.HasItem(item):
         removed_item = room.RemoveItem(item)
@@ -147,7 +151,7 @@ def transfer_item_from_room(room, player, item):
         return
     print(f"I don't see {item} here")
 
-def parse_command(command, level, player):
+def parse_command(command: Command, level: Building, player: Player) -> None:
     '''Parse the command string and create the appropriate command'''
 
     components = command.strip().lower().split(maxsplit=1)
@@ -205,7 +209,7 @@ def parse_command(command, level, player):
             return BadCommand(name, target, lambda: print("I don't know what you are trying to look at"))
         case "talk":
             if room.HasCharacterByName(target):
-                return TalkCommand(name, room.GetCharacter(), converse)
+                return TalkCommand(player, name, room.GetCharacter(), converse)
             return BadCommand(name, target, lambda: print(f"Who are you trying to talk to? I don't see {target} here..."))
         case "goals":
             return GoalsCommand(name, player)

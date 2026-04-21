@@ -1,8 +1,9 @@
-
+from characters.player import Player
 from commands.command import parse_command
+from rooms.building import Building
 
-from levels.manor import manor_house
-from levels.zoo import zoo
+from levels.manor import build_manor
+from levels.zoo import build_zoo
 
 class Exit:
     def __init__(self):
@@ -17,9 +18,9 @@ class Exit:
     
 exit_game = Exit()
 
-def level_select(name):
-    levels = [manor_house, zoo, exit_game]
-    print(f"Welcome {name}. Where would you like to go?")
+def level_select(player: Player) -> Building:
+    levels = [build_manor(player), build_zoo(player), exit_game]
+    print(f"Welcome {player.GetName()}. Where would you like to go?")
     level_desc = ""
     for l in levels:
         level_desc += f"'{l.GetName()}': {l.GetDescription()}\n"
@@ -44,7 +45,7 @@ def level_select(name):
 # TODO: Can we reset the level if you step out and then return? Since the objects are currently in the global scope,
 #       they don't reset if you are able to return to the level select and reenter them. I can reset the starting room,
 #       but items, characters and rooms will all retain any modifications
-def game_loop(player, level):
+def game_loop(player: Player, level: Building) -> None:
     while True:
         if player.HasLost():
             print("You lose!")
@@ -74,7 +75,7 @@ def game_loop(player, level):
         command_string = input("\nWhat would you like to do? > ")
         command = parse_command(command_string, level, player)
         if not command.Do():
-            exit(0) # break
+            break
         player.CheckGoals()
         current_room.CheckGoals()
         print("\n")

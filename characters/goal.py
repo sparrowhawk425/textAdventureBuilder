@@ -1,6 +1,3 @@
-from functools import reduce
-
-from characters.character import Character
 
 class Goal:
     '''

@@ -24,8 +24,6 @@ class Player(Character):
         self.__has_won = False
         self.__has_lost = False
 
-player = Player("Nobody", "The player of this game")
-
 def win(player, congrats_line):
     print(congrats_line)
     player.SetHasWon(True)
